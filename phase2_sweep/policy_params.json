@@ -1,0 +1,21 @@
+{
+  "mode": "pq_floor",
+  "candidates": [
+    "ML-KEM-768",
+    "ML-KEM-512"
+  ],
+  "floor": "ML-KEM-512",
+  "eps": 0.69,
+  "budget_ms": 1000.0,
+  "c_ms": {
+    "ECDH-P256": 10.5,
+    "ML-KEM-512": 20.0,
+    "ML-KEM-768": 30.8,
+    "ML-KEM-1024": 35.6
+  },
+  "k_down": 2,
+  "window": 40,
+  "rtt_samples": 16,
+  "fitted": true,
+  "fit_source": "sweep_phase1_seed20261121.csv"
+}

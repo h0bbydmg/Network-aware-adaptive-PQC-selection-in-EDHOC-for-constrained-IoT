@@ -1,0 +1,37 @@
+networks:
+  edhoc-net:
+    driver: bridge
+
+services:
+  responder:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: edhoc-responder
+    networks: [edhoc-net]
+    command: python edhoc/responder_main.py
+    environment:
+      - RESPONDER_MIN_CATEGORY=0
+      - AUTH_PAD_BYTES=${AUTH_PAD_BYTES:-0}
+
+  initiator:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: edhoc-initiator
+    networks: [edhoc-net]
+    cap_add: [NET_ADMIN]
+    depends_on: [responder]
+    environment:
+      - RESPONDER_HOST=edhoc-responder
+      - RUNS=${RUNS:-30}
+      - SEED=${SEED:-20261121}
+      - LOSS_LEVELS=${LOSS_LEVELS:-0,5,10,20,30}
+      - LATENCY_LEVELS=${LATENCY_LEVELS:-10,50,100,150}
+      - NETEM_LOSS_MODEL=${NETEM_LOSS_MODEL:-gemodel}
+      - AUTH_PAD_BYTES=${AUTH_PAD_BYTES:-0}
+
+    command: sh -c "sleep 3 && python phase1_sweep/sweep.py ${SWEEP_ARGS:-}"
+    volumes:
+      - ./results:/app/results
+
