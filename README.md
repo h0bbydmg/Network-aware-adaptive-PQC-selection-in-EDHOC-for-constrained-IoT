@@ -1,4 +1,4 @@
-# RTT-Driven Adaptive Post-Quantum KEM Selection in EDHOC over CoAP/UDP for Constrained IoT
+# Network-Aware Adaptive Post-Quantum KEM Selection in EDHOC over CoAP/UDP for Constrained IoT
 
 This project implements and evaluates a two-phase study of ML-KEM in EDHOC (RFC 9528) over CoAP/UDP:
 
