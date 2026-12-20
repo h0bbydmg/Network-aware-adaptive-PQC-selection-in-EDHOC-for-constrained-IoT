@@ -1,0 +1,81 @@
+1. Key-establishment primitives
+  [PASS] ECDH-P256: |pk|=32 |ct|=32 |ss|=32, decaps matches
+  [PASS] ML-KEM-512: |pk|=800 |ct|=768 |ss|=32, decaps matches
+  [PASS] ML-KEM-768: |pk|=1184 |ct|=1088 |ss|=32, decaps matches
+  [PASS] ML-KEM-1024: |pk|=1568 |ct|=1568 |ss|=32, decaps matches
+
+2. Full handshakes and message sizes (CoAP payloads incl. A.2 prefixes)
+  [PASS] ECDH-P256: PRK_out agrees; msg1/2/3 = 38/102/78 B, blocks 1/1/1, E=2
+  [PASS] ML-KEM-512: PRK_out agrees; msg1/2/3 = 807/839/78 B, blocks 1/1/1, E=2
+  [PASS] ML-KEM-768: PRK_out agrees; msg1/2/3 = 1191/1159/78 B, blocks 2/2/1, E=4
+  [PASS] ML-KEM-1024: PRK_out agrees; msg1/2/3 = 1575/1639/78 B, blocks 2/2/1, E=4
+   Table 1 data:
+{
+  "ECDH-P256": {
+    "msg1": 38,
+    "msg2": 102,
+    "msg3": 78,
+    "blocks1": 1,
+    "blocks2": 1,
+    "blocks3": 1,
+    "exchanges": 2
+  },
+  "ML-KEM-512": {
+    "msg1": 807,
+    "msg2": 839,
+    "msg3": 78,
+    "blocks1": 1,
+    "blocks2": 1,
+    "blocks3": 1,
+    "exchanges": 2
+  },
+  "ML-KEM-768": {
+    "msg1": 1191,
+    "msg2": 1159,
+    "msg3": 78,
+    "blocks1": 2,
+    "blocks2": 2,
+    "blocks3": 1,
+    "exchanges": 4
+  },
+  "ML-KEM-1024": {
+    "msg1": 1575,
+    "msg2": 1639,
+    "msg3": 78,
+    "blocks1": 2,
+    "blocks2": 2,
+    "blocks3": 1,
+    "exchanges": 4
+  },
+  "multikey(768,512)->ML-KEM-768": {
+    "msg1": 2013,
+    "msg2": 1160,
+    "msg3": 78,
+    "blocks1": 2,
+    "blocks2": 2,
+    "blocks3": 1,
+    "exchanges": 4
+  }
+}
+
+3. Tampering is detected (transcript covers SUITES_I, keys, EAD_1 hint)
+  [PASS] modified EAD_1 network hint -> rejected (PLAINTEXT_2 does not decode (wrong shared secret?))
+  [PASS] modified CIPHERTEXT_2 -> rejected (signature verification failed)
+  [PASS] modified CIPHERTEXT_3 -> rejected (CIPHERTEXT_3 authentication failed)
+  [PASS] relabelled SELECTED_SUITE in multi-key message_2 -> rejected (EdhocError)
+
+4. Cipher-suite negotiation and security floor
+  [PASS] SUITES_I=[768,512] while responder supports 768 (RFC 9528 5.2.3) -> rejected (wrong selected cipher suite)
+  [PASS] ECDH-P256 selected, responder floor = NIST category 1 -> rejected (wrong selected cipher suite)
+  [PASS] ML-KEM-512 accepted by responder with floor = category 1
+
+5. Selection policy
+  [PASS] E_k single-key = {'ML-KEM-768': 4, 'ML-KEM-512': 2}
+  [PASS] clean link (loss 0, RTT 20 ms) -> ML-KEM-768
+  [PASS] lossy link (loss 0.3, RTT 20 ms) -> ML-KEM-512
+  [PASS] no RTT sample -> floor ML-KEM-512
+  [PASS] never below floor (loss 0.9, RTT 900 ms) -> ML-KEM-512
+  [PASS] hysteresis k_down=2: ML-KEM-768 -> ML-KEM-512 -> up at once ML-KEM-768
+  [PASS] estimator loss = 0.267 (4/15), rtt = 20.0
+
+SELFTEST PASSED

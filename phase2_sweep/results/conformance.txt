@@ -1,0 +1,27 @@
+parsed 64 labelled values from RFC 9529 Section 2
+  method=0 SUITES_I=0 C_I=-14 C_R=b'\x18' |CRED_I|=243 |CRED_R|=243
+
+Inputs
+  [PASS] G_X from X (32 B)
+  [PASS] G_Y from Y (32 B)
+
+Handshake run by the testbed's InitiatorSession / Responder
+  [PASS] message_1 (37 B)
+  [PASS] message_2 (116 B)
+  [PASS] message_3 (90 B)
+  [PASS] PRK_out (initiator) (32 B)
+  [PASS] PRK_out (responder) (32 B)
+
+Intermediate values (diagnostics)
+  [PASS] TH_2 (32 B)
+  [PASS] PRK_2e (32 B)
+  [PASS] MAC_2 (32 B)
+  [PASS] PLAINTEXT_2 (82 B)
+  [PASS] PLAINTEXT_3 (80 B)
+  [PASS] TH_3 (32 B)
+  [PASS] K_3 (16 B)
+  [PASS] IV_3 (13 B)
+  [PASS] MAC_3 (32 B)
+  [PASS] TH_4 (32 B)
+
+RFC 9529 CONFORMANCE PASSED

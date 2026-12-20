@@ -1,0 +1,50 @@
+using the pre-fix MAC context encoding (expected to FAIL)
+parsed 64 labelled values from RFC 9529 Section 2
+  method=0 SUITES_I=0 C_I=-14 C_R=b'\x18' |CRED_I|=243 |CRED_R|=243
+
+Inputs
+  [PASS] G_X from X (32 B)
+  [PASS] G_Y from Y (32 B)
+
+Handshake run by the testbed's InitiatorSession / Responder
+  [PASS] message_1 (37 B)
+  [FAIL] message_2 (116 B)
+      got  5872dc88d2d51da5ed67fc4616356bc8ca74ef9ebe8b387e623a360ba480b9b29d1cbc26dd270fe9c02c44ce3934794b1cc62ba233222c005f43f88307fcda3729fdcd7f37fea4c3d9fd1fff4388d7f5a5d55a6c9cd5dda8cc365ccafcee132c37d21d1a6a6b5fec37025eff3949e7fbb1158984
+      want 5872dc88d2d51da5ed67fc4616356bc8ca74ef9ebe8b387e623a360ba480b9b29d1cbc26dd270fe9c02c44ce3934794b1cc62ba22f05459f8d358c8d12275ac42c5f96ded5f13cc9084e5b201889a45e5a60a5562dc118619c3daa2fd9f4c9f4d6edad109dd4edf95962aafbaf9ab3f4a1f6b98f
+  [FAIL] processing the trace's messages: signature verification failed
+  [FAIL] PRK_out (initiator) (0 B)
+      got  
+      want b744cb7d8a87cc0447c3350e165b250dab12ec453325abb922b30307e5c368f0
+  [FAIL] PRK_out (responder) (0 B)
+      got  
+      want b744cb7d8a87cc0447c3350e165b250dab12ec453325abb922b30307e5c368f0
+
+Intermediate values (diagnostics)
+  [PASS] TH_2 (32 B)
+  [PASS] PRK_2e (32 B)
+  [FAIL] MAC_2 (32 B)
+      got  2eaaf90d78a07e616eb8739ba4ad02b9a0851074eef6c82c93af07a180a141e8
+      want 862a7e5ef147f9a5f4c512e1b6623cd66cd17a7272072bfe5b602ffe307ee0e9
+  [FAIL] PLAINTEXT_2 (0 B)
+      got  
+      want 4118a11822822e4879f2a41b510c1f9b5840c3b5bd44d1e44a085c03d3aede4e1e6c11c572a1968cc3629b505f98c681608d3d1de793d1c40eb5dd5d89acf1966aea07022b48cdc99870ebc40374e8fa6e09
+  [FAIL] PLAINTEXT_3 (0 B)
+      got  
+      want a11822822e48c24ab2fd7643c79f584096e1cd5fceadfac1b5af819443f70924f5719955957fd02655beb4775e1a73186a0d1d3ea683f08f8d03dcecb9cf154e1c6f555a1e12ca118ce42bdba6878907
+  [FAIL] TH_3 (32 B)
+      got  b8d4707e858490b80fd80cc537054a407a72d243b6aa597510254004396f1d4a
+      want 5b7df9b4f58f240ce0418e48191b5fff3a22b5ca57f669b16777996592e928bc
+  [FAIL] K_3 (16 B)
+      got  f1e0f11c5290e262b39793e31e101464
+      want da195e5f648ac63b0e8fb0c455205139
+  [FAIL] IV_3 (13 B)
+      got  20b84c34b503f06f12f3186b1a
+      want 38d8c64c56255affa449f4bed7
+  [FAIL] MAC_3 (32 B)
+      got  8ab58e5d893e64b2f6d516b0d794d1f8a0f88e82eb05e26c7ba7bb722734f5d9
+      want 39b127c130129afa30618c751329e637cc3734270d4b01258445a8ee02daa3bd
+  [FAIL] TH_4 (32 B)
+      got  2ba59558a19561d620691686ef6afbe7658b84754ae99632c9f3852dbe4cad2b
+      want 0eb868f263cf3555dccd396dd8dec29d3750d599be42d5a41a5a37c896f294ac
+
+RFC 9529 CONFORMANCE FAILED

@@ -1,0 +1,42 @@
+networks:
+  edhoc-net:
+    driver: bridge
+
+services:
+  responder:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: edhoc-responder
+    networks: [edhoc-net]
+    command: python edhoc/responder_main.py
+    environment:
+      - RESPONDER_MIN_CATEGORY=0
+      - AUTH_PAD_BYTES=${AUTH_PAD_BYTES:-0}
+    volumes:
+      - ./policy_params.json:/app/policy_params.json:ro
+  initiator:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: edhoc-initiator
+    networks: [edhoc-net]
+    cap_add: [NET_ADMIN]
+    depends_on: [responder]
+    environment:
+      - RESPONDER_HOST=edhoc-responder
+      - RUNS=${RUNS:-30}
+      - SEED=${SEED:-20261121}
+      - LOSS_LEVELS=${LOSS_LEVELS:-0,5,10,20,30}
+      - LATENCY_LEVELS=${LATENCY_LEVELS:-10,50,100,150}
+      - NETEM_LOSS_MODEL=${NETEM_LOSS_MODEL:-gemodel}
+      - NETEM_SEED=${NETEM_SEED:-off}
+      - CONDITION_ORDER=${CONDITION_ORDER:-fixed}
+      - RESET_STATE=${RESET_STATE:-run}
+      - STEP_SCHEDULE=${STEP_SCHEDULE:-}
+      - AUTH_PAD_BYTES=${AUTH_PAD_BYTES:-0}
+      - P2_ARMS=${P2_ARMS:-adaptive_passive,adaptive,static_ML-KEM-512,static_ML-KEM-768,static_ECDH-P256}
+    command: sh -c "sleep 3 && python phase2_sweep/sweep.py ${SWEEP_ARGS:-}"
+    volumes:
+      - ./results:/app/results
+      - ./policy_params.json:/app/policy_params.json:ro

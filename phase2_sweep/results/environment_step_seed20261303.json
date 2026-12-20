@@ -1,0 +1,62 @@
+{
+  "python": "3.11.18",
+  "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.41",
+  "uname": "Linux 5cf7e871a9d1 7.0.14-linuxkit #1 SMP PREEMPT Fri Oct 30 13:45:20 UTC 2026 aarch64 GNU/Linux",
+  "tc_version": "tc utility, iproute2-6.15.0, libbpf 1.5.0",
+  "kernel_release": "7.0.14-linuxkit",
+  "netem_help": [
+    "                 [ ecn ]",
+    "                 [ reorder PERCENT [ CORRELATION ] [ gap DISTANCE ] ]",
+    "                 [ rate RATE [ PACKETOVERHEAD ] [ CELLSIZE ] [ CELLOVERHEAD ] ]",
+    "                 [ slot MIN_DELAY [ MAX_DELAY ] [ packets MAX_PACKETS ] [ bytes MAX_BYTES ] ]",
+    "                 [ slot distribution {uniform|normal|pareto|paretonormal|custom}",
+    "                   DELAY JITTER [ packets MAX_PACKETS ] [ bytes MAX_BYTES ] ]"
+  ],
+  "pip_freeze": [
+    "aiocoap==0.4.7",
+    "cbor2==5.6.4",
+    "cffi==2.1.1",
+    "cryptography==42.0.8",
+    "kyber-py==1.2.0",
+    "packaging==26.4",
+    "pycparser==3.12"
+  ],
+  "coap_transport": {
+    "ACK_TIMEOUT": 2.0,
+    "ACK_RANDOM_FACTOR": 1.5,
+    "MAX_RETRANSMIT": 4,
+    "MAX_TRANSMIT_SPAN": 45.0,
+    "MAX_TRANSMIT_WAIT": 93.0,
+    "DEFAULT_BLOCK_SIZE_EXP": 6,
+    "EMPTY_ACK_DELAY": 0.1
+  },
+  "probe": {
+    "count": 5,
+    "spacing_s": 0.005,
+    "deadline_max_s": 0.5,
+    "deadline_rtt_factor": 3.0,
+    "deadline_min_s": 0.05,
+    "type": "NON GET /probe"
+  },
+  "handshake_timeout_s": 120.0,
+  "env": {
+    "RUNS": "30",
+    "CONDITION_ORDER": "fixed",
+    "PYTHONUNBUFFERED": "1",
+    "NETEM_LOSS_MODEL": "gemodel",
+    "PYTHON_SHA256": "9120e0a653868f6e3698d36cdd99e5a58903ec9469e448f21d98f7b16d8fa290",
+    "P2_ARMS": "adaptive_passive",
+    "SEED": "20261303",
+    "NETEM_SEED": "on",
+    "LOSS_LEVELS": "0,5,10,20,30",
+    "LANG": "C.UTF-8",
+    "STEP_SCHEDULE": "50:0,50:20,50:0,50:30,50:5",
+    "PYTHON_VERSION": "3.11.18",
+    "PWD": "/app",
+    "AUTH_PAD_BYTES": "0",
+    "RESET_STATE": "run",
+    "PYTHONPATH": "/app",
+    "RESPONDER_HOST": "edhoc-responder",
+    "LATENCY_LEVELS": "10,50,100,150"
+  }
+}

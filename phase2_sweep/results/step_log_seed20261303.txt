@@ -1,0 +1,708 @@
+ Image phase2_sweep-responder Building 
+ Image phase2_sweep-initiator Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.22kB done
+#1 DONE 0.0s
+
+#2 [responder internal] load build definition from Dockerfile
+#2 transferring dockerfile: 491B done
+#2 DONE 0.0s
+
+#3 [initiator internal] load metadata for docker.io/library/python:3.11-slim-trixie
+#3 DONE 1.3s
+
+#4 [responder internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [initiator internal] load build context
+#5 transferring context: 644B done
+#5 DONE 0.0s
+
+#6 [initiator  1/10] FROM docker.io/library/python:3.11-slim-trixie@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#6 resolve docker.io/library/python:3.11-slim-trixie@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 done
+#6 DONE 0.0s
+
+#7 [responder  8/10] COPY phase2_sweep/sweep.py phase2_sweep/sweep.py
+#7 CACHED
+
+#8 [responder  5/10] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [responder  9/10] COPY selftest.py .
+#9 CACHED
+
+#10 [responder  7/10] COPY phase1_sweep/sweep.py phase1_sweep/sweep.py
+#10 CACHED
+
+#11 [responder  2/10] WORKDIR /app
+#11 CACHED
+
+#12 [responder  3/10] RUN apt-get update && apt-get install -y --no-install-recommends         gcc libssl-dev iproute2     && rm -rf /var/lib/apt/lists/*
+#12 CACHED
+
+#13 [responder  6/10] COPY edhoc/ edhoc/
+#13 CACHED
+
+#14 [responder  4/10] COPY requirements.txt .
+#14 CACHED
+
+#15 [responder 10/10] COPY tools/ tools/
+#15 CACHED
+
+#16 [responder] exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:8d8d133090a476b74079cd7d9be8e3f969c92b7ac7d52ebe8624056a6783814e done
+#16 exporting config sha256:8c529fbc91876ef1d883782683a06f4ccb4c676c82444a9d3894f5c8c3e13615 done
+#16 exporting attestation manifest sha256:741792abca0db450d3bd74fecf4529b7981a8a95a130f850ef53d118500998df done
+#16 exporting manifest list sha256:e49436a29e717090f6c808609d60cacb1cb86cd0c48051ed3f276b8b76d3186e done
+#16 naming to docker.io/library/phase2_sweep-responder:latest done
+#16 unpacking to docker.io/library/phase2_sweep-responder:latest done
+#16 DONE 0.0s
+
+#17 [initiator] exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:9354b2f6049d8a5f6d8994361badf9ed365c0728d0fc9ca9e7b71e08f8d35479 done
+#17 exporting config sha256:17f68cca47c5e0f63387a0b66ac387fad94507825a2dde84d4657d4532e253ae done
+#17 exporting attestation manifest sha256:d4b8a8d2b214d231ec924566167411e3e216d315f21b6d2c2a7d45568aabb912 done
+#17 exporting manifest list sha256:5627b1eb60d05500bca0d8e504facd50e0bb3e0b1e7b7199b782b1421d164c20 done
+#17 naming to docker.io/library/phase2_sweep-initiator:latest done
+#17 unpacking to docker.io/library/phase2_sweep-initiator:latest done
+#17 DONE 0.0s
+
+#18 [initiator] resolving provenance for metadata file
+#18 DONE 0.0s
+
+#19 [responder] resolving provenance for metadata file
+#19 DONE 0.0s
+ Image phase2_sweep-responder Built 
+ Image phase2_sweep-initiator Built 
+ Network phase2_sweep_edhoc-net Creating 
+ Network phase2_sweep_edhoc-net Creating 
+ Network phase2_sweep_edhoc-net Created 
+ Network phase2_sweep_edhoc-net Created 
+ Container edhoc-responder Creating 
+ Container edhoc-responder Created 
+ Container edhoc-initiator Creating 
+ Container edhoc-initiator Created 
+Attaching to edhoc-initiator, edhoc-responder
+ Container edhoc-responder Starting 
+ Container edhoc-responder Started 
+ Container edhoc-initiator Starting 
+ Container edhoc-initiator Started 
+edhoc-responder  | 2026-12-12 10:54:48,247 [RESPONDER] multi-key exchanges per suite: {'ML-KEM-512': 3, 'ML-KEM-768': 4}
+edhoc-responder  | 2026-12-12 10:54:48,252 [RESPONDER] listening on udp/5683, min NIST category 0, policy pq_floor eps=0.69 B=1000.0 k_down=2 fitted=True
+edhoc-initiator  | 2026-12-12 10:54:51,346 [P2] policy params: {'mode': 'pq_floor', 'candidates': ['ML-KEM-768', 'ML-KEM-512'], 'floor': 'ML-KEM-512', 'eps': 0.69, 'budget_ms': 1000.0, 'c_ms': {'ECDH-P256': 10.5, 'ML-KEM-512': 20.0, 'ML-KEM-768': 30.8, 'ML-KEM-1024': 35.6}, 'k_down': 2, 'window': 40, 'rtt_samples': 16, 'fitted': True, 'fit_source': 'sweep_phase1_seed20261121.csv'}
+edhoc-initiator  | 2026-12-12 10:54:51,346 [P2] E single-key: {'ML-KEM-1024': 4, 'ML-KEM-768': 4, 'ML-KEM-512': 2}  E multi-key: {'ML-KEM-768': 4, 'ML-KEM-512': 3}
+edhoc-initiator  | 2026-12-12 10:54:51,523 [P2] CoAP transport parameters in use: {'ACK_TIMEOUT': 2.0, 'ACK_RANDOM_FACTOR': 1.5, 'MAX_RETRANSMIT': 4, 'MAX_TRANSMIT_SPAN': 45.0, 'MAX_TRANSMIT_WAIT': 93.0, 'DEFAULT_BLOCK_SIZE_EXP': 6, 'EMPTY_ACK_DELAY': 0.1}
+edhoc-initiator  | 2026-12-12 10:54:51,524 [P2] step: arms=['adaptive_passive'] runs=30 seed=20261303 -> 150 handshakes
+edhoc-initiator  | 2026-12-12 10:54:51,524 [P2] condition order (step schedule): [(50, 0), (50, 20), (50, 0), (50, 30), (50, 5)]
+edhoc-initiator  | 2026-12-12 10:54:51,524 [P2] policy state reset: run; netem seed: on
+edhoc-initiator  | 2026-12-12 10:54:54,537 [P2] policy state reset
+edhoc-initiator  | 2026-12-12 10:54:54,547 [P2] ======================================================================
+edhoc-initiator  | 2026-12-12 10:54:54,547 [P2] block 1/5 latency=50ms loss=0%  [netem delay 50ms 5ms seed 20261303001]
+edhoc-responder  | 2026-12-12 10:54:57,626 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:54:57,685 [RESPONDER] MSG1 1198B -> ML-KEM-768 (target ML-KEM-768, hint (None, 0.0)) MSG2 1159B in 6.6 ms
+edhoc-responder  | 2026-12-12 10:54:57,801 [RESPONDER] MSG3 78B verified (C_R=22)
+edhoc-initiator  | 2026-12-12 10:54:57,802 [P2]   [adaptive_passive    ] run  1: ok ML-KEM-768  hs=    246.2ms e2e=    246.2ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:54:58,868 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:54:58,929 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.9, 0.0)) MSG2 1159B in 5.9 ms
+edhoc-responder  | 2026-12-12 10:54:59,055 [RESPONDER] MSG3 78B verified (C_R=10)
+edhoc-initiator  | 2026-12-12 10:54:59,057 [P2]   [adaptive_passive    ] run 21: ok ML-KEM-768  hs=    249.7ms e2e=    249.7ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:00,124 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:00,193 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.3, 0.0)) MSG2 1159B in 5.8 ms
+edhoc-responder  | 2026-12-12 10:55:00,312 [RESPONDER] MSG3 78B verified (C_R=3)
+edhoc-initiator  | 2026-12-12 10:55:00,313 [P2]   [adaptive_passive    ] run 24: ok ML-KEM-768  hs=    251.8ms e2e=    251.8ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:01,380 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:01,440 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.7, 0.0)) MSG2 1159B in 6.3 ms
+edhoc-responder  | 2026-12-12 10:55:01,570 [RESPONDER] MSG3 78B verified (C_R=-3)
+edhoc-initiator  | 2026-12-12 10:55:01,572 [P2]   [adaptive_passive    ] run  4: ok ML-KEM-768  hs=    251.0ms e2e=    251.0ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:02,633 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:02,690 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.9, 0.0)) MSG2 1159B in 6.2 ms
+edhoc-responder  | 2026-12-12 10:55:02,812 [RESPONDER] MSG3 78B verified (C_R=-6)
+edhoc-initiator  | 2026-12-12 10:55:02,814 [P2]   [adaptive_passive    ] run 22: ok ML-KEM-768  hs=    239.0ms e2e=    239.0ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:03,869 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:03,927 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.7, 0.0)) MSG2 1159B in 6.0 ms
+edhoc-responder  | 2026-12-12 10:55:04,046 [RESPONDER] MSG3 78B verified (C_R=-18)
+edhoc-initiator  | 2026-12-12 10:55:04,047 [P2]   [adaptive_passive    ] run 26: ok ML-KEM-768  hs=    230.5ms e2e=    230.5ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:05,117 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:05,176 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.3, 0.0)) MSG2 1159B in 6.2 ms
+edhoc-responder  | 2026-12-12 10:55:05,298 [RESPONDER] MSG3 78B verified (C_R=3)
+edhoc-initiator  | 2026-12-12 10:55:05,299 [P2]   [adaptive_passive    ] run 30: ok ML-KEM-768  hs=    245.5ms e2e=    245.5ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:06,358 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:06,422 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.9, 0.0)) MSG2 1159B in 5.9 ms
+edhoc-responder  | 2026-12-12 10:55:06,537 [RESPONDER] MSG3 78B verified (C_R=-17)
+edhoc-initiator  | 2026-12-12 10:55:06,538 [P2]   [adaptive_passive    ] run 25: ok ML-KEM-768  hs=    234.5ms e2e=    234.5ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:07,599 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:07,661 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.8, 0.0)) MSG2 1159B in 5.6 ms
+edhoc-responder  | 2026-12-12 10:55:07,789 [RESPONDER] MSG3 78B verified (C_R=4)
+edhoc-initiator  | 2026-12-12 10:55:07,790 [P2]   [adaptive_passive    ] run 11: ok ML-KEM-768  hs=    246.7ms e2e=    246.7ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:08,854 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:08,917 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.9, 0.0)) MSG2 1159B in 5.5 ms
+edhoc-responder  | 2026-12-12 10:55:09,033 [RESPONDER] MSG3 78B verified (C_R=-10)
+edhoc-initiator  | 2026-12-12 10:55:09,034 [P2]   [adaptive_passive    ] run 23: ok ML-KEM-768  hs=    236.7ms e2e=    236.7ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:10,097 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:10,162 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.8, 0.0)) MSG2 1159B in 5.8 ms
+edhoc-responder  | 2026-12-12 10:55:10,288 [RESPONDER] MSG3 78B verified (C_R=-4)
+edhoc-initiator  | 2026-12-12 10:55:10,289 [P2]   [adaptive_passive    ] run 15: ok ML-KEM-768  hs=    248.3ms e2e=    248.3ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:11,350 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:11,414 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.9, 0.0)) MSG2 1159B in 6.3 ms
+edhoc-responder  | 2026-12-12 10:55:11,534 [RESPONDER] MSG3 78B verified (C_R=-13)
+edhoc-initiator  | 2026-12-12 10:55:11,536 [P2]   [adaptive_passive    ] run  7: ok ML-KEM-768  hs=    241.0ms e2e=    241.0ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:12,607 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:12,674 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.8, 0.0)) MSG2 1159B in 5.8 ms
+edhoc-responder  | 2026-12-12 10:55:12,793 [RESPONDER] MSG3 78B verified (C_R=-3)
+edhoc-initiator  | 2026-12-12 10:55:12,794 [P2]   [adaptive_passive    ] run  5: ok ML-KEM-768  hs=    251.7ms e2e=    251.7ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:13,858 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:13,926 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.9, 0.0)) MSG2 1159B in 6.7 ms
+edhoc-responder  | 2026-12-12 10:55:14,053 [RESPONDER] MSG3 78B verified (C_R=-7)
+edhoc-initiator  | 2026-12-12 10:55:14,054 [P2]   [adaptive_passive    ] run 29: ok ML-KEM-768  hs=    254.8ms e2e=    254.8ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:15,120 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:15,188 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.9, 0.0)) MSG2 1159B in 6.1 ms
+edhoc-responder  | 2026-12-12 10:55:15,309 [RESPONDER] MSG3 78B verified (C_R=-23)
+edhoc-initiator  | 2026-12-12 10:55:15,310 [P2]   [adaptive_passive    ] run 27: ok ML-KEM-768  hs=    252.6ms e2e=    252.6ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:16,381 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:16,436 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.0, 0.0)) MSG2 1159B in 6.4 ms
+edhoc-responder  | 2026-12-12 10:55:16,549 [RESPONDER] MSG3 78B verified (C_R=16)
+edhoc-initiator  | 2026-12-12 10:55:16,550 [P2]   [adaptive_passive    ] run  9: ok ML-KEM-768  hs=    233.1ms e2e=    233.1ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:17,623 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:17,683 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.9, 0.0)) MSG2 1159B in 6.3 ms
+edhoc-responder  | 2026-12-12 10:55:17,797 [RESPONDER] MSG3 78B verified (C_R=5)
+edhoc-initiator  | 2026-12-12 10:55:17,798 [P2]   [adaptive_passive    ] run 28: ok ML-KEM-768  hs=    240.7ms e2e=    240.7ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:18,861 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:18,924 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.8, 0.0)) MSG2 1159B in 5.9 ms
+edhoc-responder  | 2026-12-12 10:55:19,047 [RESPONDER] MSG3 78B verified (C_R=-19)
+edhoc-initiator  | 2026-12-12 10:55:19,048 [P2]   [adaptive_passive    ] run  8: ok ML-KEM-768  hs=    247.7ms e2e=    247.7ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:20,112 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:20,168 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.8, 0.0)) MSG2 1159B in 5.3 ms
+edhoc-responder  | 2026-12-12 10:55:20,288 [RESPONDER] MSG3 78B verified (C_R=10)
+edhoc-initiator  | 2026-12-12 10:55:20,290 [P2]   [adaptive_passive    ] run 14: ok ML-KEM-768  hs=    234.7ms e2e=    234.7ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:21,354 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:21,414 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.1, 0.0)) MSG2 1159B in 6.3 ms
+edhoc-responder  | 2026-12-12 10:55:21,540 [RESPONDER] MSG3 78B verified (C_R=-10)
+edhoc-initiator  | 2026-12-12 10:55:21,541 [P2]   [adaptive_passive    ] run 18: ok ML-KEM-768  hs=    249.2ms e2e=    249.2ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:22,600 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:22,666 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.1, 0.0)) MSG2 1159B in 5.8 ms
+edhoc-responder  | 2026-12-12 10:55:22,790 [RESPONDER] MSG3 78B verified (C_R=-10)
+edhoc-initiator  | 2026-12-12 10:55:22,791 [P2]   [adaptive_passive    ] run  6: ok ML-KEM-768  hs=    246.6ms e2e=    246.6ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:23,855 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:23,918 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.8, 0.0)) MSG2 1159B in 5.6 ms
+edhoc-responder  | 2026-12-12 10:55:24,036 [RESPONDER] MSG3 78B verified (C_R=9)
+edhoc-initiator  | 2026-12-12 10:55:24,038 [P2]   [adaptive_passive    ] run  3: ok ML-KEM-768  hs=    239.7ms e2e=    239.7ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:25,112 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:25,170 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.8, 0.0)) MSG2 1159B in 6.4 ms
+edhoc-responder  | 2026-12-12 10:55:25,292 [RESPONDER] MSG3 78B verified (C_R=23)
+edhoc-initiator  | 2026-12-12 10:55:25,293 [P2]   [adaptive_passive    ] run 17: ok ML-KEM-768  hs=    248.2ms e2e=    248.2ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:26,354 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:26,420 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.0, 0.0)) MSG2 1159B in 6.2 ms
+edhoc-responder  | 2026-12-12 10:55:26,543 [RESPONDER] MSG3 78B verified (C_R=-20)
+edhoc-initiator  | 2026-12-12 10:55:26,544 [P2]   [adaptive_passive    ] run 13: ok ML-KEM-768  hs=    248.7ms e2e=    248.7ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:27,617 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:27,680 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.1, 0.0)) MSG2 1159B in 6.0 ms
+edhoc-responder  | 2026-12-12 10:55:27,801 [RESPONDER] MSG3 78B verified (C_R=-10)
+edhoc-initiator  | 2026-12-12 10:55:27,802 [P2]   [adaptive_passive    ] run 10: ok ML-KEM-768  hs=    250.5ms e2e=    250.5ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:28,866 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:28,935 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.3, 0.0)) MSG2 1159B in 5.5 ms
+edhoc-responder  | 2026-12-12 10:55:29,052 [RESPONDER] MSG3 78B verified (C_R=-15)
+edhoc-initiator  | 2026-12-12 10:55:29,054 [P2]   [adaptive_passive    ] run 19: ok ML-KEM-768  hs=    245.9ms e2e=    245.9ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:30,116 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:30,178 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.3, 0.0)) MSG2 1159B in 6.0 ms
+edhoc-responder  | 2026-12-12 10:55:30,303 [RESPONDER] MSG3 78B verified (C_R=21)
+edhoc-initiator  | 2026-12-12 10:55:30,304 [P2]   [adaptive_passive    ] run 12: ok ML-KEM-768  hs=    242.8ms e2e=    242.8ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:31,378 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:31,435 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.1, 0.0)) MSG2 1159B in 6.4 ms
+edhoc-responder  | 2026-12-12 10:55:31,558 [RESPONDER] MSG3 78B verified (C_R=-19)
+edhoc-initiator  | 2026-12-12 10:55:31,559 [P2]   [adaptive_passive    ] run 16: ok ML-KEM-768  hs=    248.9ms e2e=    248.9ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:32,628 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:32,687 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.3, 0.0)) MSG2 1159B in 6.3 ms
+edhoc-responder  | 2026-12-12 10:55:32,800 [RESPONDER] MSG3 78B verified (C_R=-17)
+edhoc-initiator  | 2026-12-12 10:55:32,801 [P2]   [adaptive_passive    ] run 20: ok ML-KEM-768  hs=    234.9ms e2e=    234.9ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:33,874 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:33,935 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.1, 0.0)) MSG2 1159B in 6.3 ms
+edhoc-responder  | 2026-12-12 10:55:34,058 [RESPONDER] MSG3 78B verified (C_R=13)
+edhoc-initiator  | 2026-12-12 10:55:34,059 [P2]   [adaptive_passive    ] run  2: ok ML-KEM-768  hs=    251.0ms e2e=    251.0ms retx=0 probe_loss=/
+edhoc-initiator  | 2026-12-12 10:55:36,084 [P2] ======================================================================
+edhoc-initiator  | 2026-12-12 10:55:36,084 [P2] block 2/5 latency=50ms loss=20%  [netem delay 50ms 5ms loss gemodel 18.7500% 75.0000% seed 20261303002]
+edhoc-responder  | 2026-12-12 10:55:39,145 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-initiator  | 2026-12-12 10:55:42,021 [P2] Retransmission, Message ID: 39845.
+edhoc-responder  | 2026-12-12 10:55:42,084 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.1, 0.0)) MSG2 1159B in 6.2 ms
+edhoc-responder  | 2026-12-12 10:55:42,199 [RESPONDER] MSG3 78B verified (C_R=7)
+edhoc-initiator  | 2026-12-12 10:55:42,201 [P2]   [adaptive_passive    ] run  9: ok ML-KEM-768  hs=   3111.3ms e2e=   3111.3ms retx=1 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:43,270 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:43,333 [RESPONDER] MSG1 1201B -> ML-KEM-768 (target ML-KEM-768, hint (54.1, 0.042)) MSG2 1159B in 5.7 ms
+edhoc-initiator  | 2026-12-12 10:55:45,993 [P2] Retransmission, Message ID: 39850.
+edhoc-responder  | 2026-12-12 10:55:46,115 [RESPONDER] MSG3 78B verified (C_R=-1)
+edhoc-initiator  | 2026-12-12 10:55:46,117 [P2]   [adaptive_passive    ] run 23: ok ML-KEM-768  hs=   2908.9ms e2e=   2908.9ms retx=1 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:47,191 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-initiator  | 2026-12-12 10:55:50,193 [P2] Retransmission, Message ID: 39853.
+edhoc-responder  | 2026-12-12 10:55:50,254 [RESPONDER] MSG1 1201B -> ML-KEM-768 (target ML-KEM-768, hint (54.1, 0.083)) MSG2 1159B in 6.3 ms
+edhoc-initiator  | 2026-12-12 10:55:52,559 [P2] Retransmission, Message ID: 39855.
+edhoc-responder  | 2026-12-12 10:55:52,620 [RESPONDER] MSG3 78B verified (C_R=-22)
+edhoc-initiator  | 2026-12-12 10:55:52,621 [P2]   [adaptive_passive    ] run 27: ok ML-KEM-768  hs=   5498.0ms e2e=   5498.0ms retx=2 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:53,686 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:55:53,743 [RESPONDER] MSG1 1201B -> ML-KEM-768 (target ML-KEM-768, hint (54.1, 0.167)) MSG2 1159B in 6.2 ms
+edhoc-responder  | 2026-12-12 10:55:53,859 [RESPONDER] MSG3 78B verified (C_R=-6)
+edhoc-initiator  | 2026-12-12 10:55:53,861 [P2]   [adaptive_passive    ] run 12: ok ML-KEM-768  hs=    232.1ms e2e=    232.1ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:54,936 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (53.9, 0.167)) MSG2 839B in 4.3 ms
+edhoc-responder  | 2026-12-12 10:55:54,999 [RESPONDER] MSG3 78B verified (C_R=-2)
+edhoc-initiator  | 2026-12-12 10:55:55,001 [P2]   [adaptive_passive    ] run  5: ok ML-KEM-512  hs=    133.0ms e2e=    133.0ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:55:56,066 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (54.1, 0.167)) MSG2 839B in 4.7 ms
+edhoc-initiator  | 2026-12-12 10:55:58,930 [P2] Retransmission, Message ID: 39863.
+edhoc-responder  | 2026-12-12 10:55:58,992 [RESPONDER] MSG3 78B verified (C_R=-2)
+edhoc-initiator  | 2026-12-12 10:55:58,993 [P2]   [adaptive_passive    ] run 17: ok ML-KEM-512  hs=   2985.7ms e2e=   2985.7ms retx=1 probe_loss=/
+edhoc-responder  | 2026-12-12 10:56:00,061 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (54.1, 0.167)) MSG2 839B in 4.4 ms
+edhoc-responder  | 2026-12-12 10:56:00,130 [RESPONDER] MSG3 78B verified (C_R=-23)
+edhoc-initiator  | 2026-12-12 10:56:00,131 [P2]   [adaptive_passive    ] run  6: ok ML-KEM-512  hs=    132.3ms e2e=    132.3ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:56:01,201 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (54.3, 0.167)) MSG2 839B in 4.0 ms
+edhoc-responder  | 2026-12-12 10:56:01,261 [RESPONDER] MSG3 78B verified (C_R=-3)
+edhoc-initiator  | 2026-12-12 10:56:01,262 [P2]   [adaptive_passive    ] run 22: ok ML-KEM-512  hs=    125.2ms e2e=    125.2ms retx=0 probe_loss=/
+edhoc-initiator  | 2026-12-12 10:56:04,779 [P2] Retransmission, Message ID: 39868.
+edhoc-initiator  | 2026-12-12 10:56:09,784 [P2] Retransmission, Message ID: 39868.
+edhoc-responder  | 2026-12-12 10:56:09,841 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (54.2, 0.167)) MSG2 839B in 5.0 ms
+edhoc-initiator  | 2026-12-12 10:56:12,603 [P2] Retransmission, Message ID: 39869.
+edhoc-responder  | 2026-12-12 10:56:12,660 [RESPONDER] MSG3 78B verified (C_R=-21)
+edhoc-initiator  | 2026-12-12 10:56:12,661 [P2]   [adaptive_passive    ] run 25: ok ML-KEM-512  hs=  10392.4ms e2e=  10392.4ms retx=3 probe_loss=/
+edhoc-responder  | 2026-12-12 10:56:13,729 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (54.2, 0.25)) MSG2 839B in 4.2 ms
+edhoc-responder  | 2026-12-12 10:56:13,791 [RESPONDER] MSG3 78B verified (C_R=20)
+edhoc-initiator  | 2026-12-12 10:56:13,792 [P2]   [adaptive_passive    ] run 21: ok ML-KEM-512  hs=    123.9ms e2e=    123.9ms retx=0 probe_loss=/
+edhoc-initiator  | 2026-12-12 10:56:16,841 [P2] Retransmission, Message ID: 39872.
+edhoc-responder  | 2026-12-12 10:56:16,902 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (54.2, 0.167)) MSG2 839B in 4.1 ms
+edhoc-responder  | 2026-12-12 10:56:16,964 [RESPONDER] MSG3 78B verified (C_R=-4)
+edhoc-initiator  | 2026-12-12 10:56:16,965 [P2]   [adaptive_passive    ] run 29: ok ML-KEM-512  hs=   2170.4ms e2e=   2170.4ms retx=1 probe_loss=/
+edhoc-responder  | 2026-12-12 10:56:18,028 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (54.2, 0.208)) MSG2 839B in 4.4 ms
+edhoc-responder  | 2026-12-12 10:56:18,091 [RESPONDER] MSG3 78B verified (C_R=-14)
+edhoc-initiator  | 2026-12-12 10:56:18,092 [P2]   [adaptive_passive    ] run 16: ok ML-KEM-512  hs=    123.1ms e2e=    123.1ms retx=0 probe_loss=/
+edhoc-initiator  | 2026-12-12 10:56:21,956 [P2] Retransmission, Message ID: 39876.
+edhoc-responder  | 2026-12-12 10:56:22,016 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (53.9, 0.208)) MSG2 839B in 4.3 ms
+edhoc-responder  | 2026-12-12 10:56:22,080 [RESPONDER] MSG3 78B verified (C_R=-18)
+edhoc-initiator  | 2026-12-12 10:56:22,081 [P2]   [adaptive_passive    ] run 11: ok ML-KEM-512  hs=   2981.9ms e2e=   2981.9ms retx=1 probe_loss=/
+edhoc-responder  | 2026-12-12 10:56:23,151 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (53.9, 0.25)) MSG2 839B in 5.2 ms
+edhoc-responder  | 2026-12-12 10:56:23,218 [RESPONDER] MSG3 78B verified (C_R=3)
+edhoc-initiator  | 2026-12-12 10:56:23,220 [P2]   [adaptive_passive    ] run 10: ok ML-KEM-512  hs=    133.0ms e2e=    133.0ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:56:24,291 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (54.1, 0.25)) MSG2 839B in 3.9 ms
+edhoc-responder  | 2026-12-12 10:56:24,356 [RESPONDER] MSG3 78B verified (C_R=3)
+edhoc-initiator  | 2026-12-12 10:56:24,357 [P2]   [adaptive_passive    ] run  8: ok ML-KEM-512  hs=    130.7ms e2e=    130.7ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:56:25,431 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (54.4, 0.208)) MSG2 839B in 4.2 ms
+edhoc-initiator  | 2026-12-12 10:56:27,484 [P2] Retransmission, Message ID: 39883.
+edhoc-responder  | 2026-12-12 10:56:27,536 [RESPONDER] MSG3 78B verified (C_R=12)
+edhoc-initiator  | 2026-12-12 10:56:27,537 [P2]   [adaptive_passive    ] run 30: ok ML-KEM-512  hs=   2172.4ms e2e=   2172.4ms retx=1 probe_loss=/
+edhoc-responder  | 2026-12-12 10:56:28,607 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (54.4, 0.25)) MSG2 839B in 4.1 ms
+edhoc-responder  | 2026-12-12 10:56:28,669 [RESPONDER] MSG3 78B verified (C_R=7)
+edhoc-initiator  | 2026-12-12 10:56:28,670 [P2]   [adaptive_passive    ] run 19: ok ML-KEM-512  hs=    125.9ms e2e=    125.9ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:56:29,738 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (54.1, 0.25)) MSG2 839B in 4.8 ms
+edhoc-responder  | 2026-12-12 10:56:29,800 [RESPONDER] MSG3 78B verified (C_R=-17)
+edhoc-initiator  | 2026-12-12 10:56:29,801 [P2]   [adaptive_passive    ] run  7: ok ML-KEM-512  hs=    128.3ms e2e=    128.3ms retx=0 probe_loss=/
+edhoc-initiator  | 2026-12-12 10:56:33,753 [P2] Retransmission, Message ID: 39888.
+edhoc-responder  | 2026-12-12 10:56:33,817 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (54.0, 0.167)) MSG2 839B in 4.2 ms
+edhoc-responder  | 2026-12-12 10:56:33,882 [RESPONDER] MSG3 78B verified (C_R=0)
+edhoc-initiator  | 2026-12-12 10:56:33,884 [P2]   [adaptive_passive    ] run  2: ok ML-KEM-512  hs=   3076.6ms e2e=   3076.6ms retx=1 probe_loss=/
+edhoc-initiator  | 2026-12-12 10:56:37,261 [P2] Retransmission, Message ID: 39890.
+edhoc-responder  | 2026-12-12 10:56:37,324 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (54.0, 0.167)) MSG2 839B in 4.2 ms
+edhoc-responder  | 2026-12-12 10:56:37,392 [RESPONDER] MSG3 78B verified (C_R=-3)
+edhoc-initiator  | 2026-12-12 10:56:37,393 [P2]   [adaptive_passive    ] run 13: ok ML-KEM-512  hs=   2502.7ms e2e=   2502.7ms retx=1 probe_loss=/
+edhoc-responder  | 2026-12-12 10:56:38,457 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (54.0, 0.167)) MSG2 839B in 5.6 ms
+edhoc-responder  | 2026-12-12 10:56:38,518 [RESPONDER] MSG3 78B verified (C_R=-24)
+edhoc-initiator  | 2026-12-12 10:56:38,519 [P2]   [adaptive_passive    ] run 26: ok ML-KEM-512  hs=    120.9ms e2e=    120.9ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:56:39,588 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (53.4, 0.167)) MSG2 839B in 4.7 ms
+edhoc-responder  | 2026-12-12 10:56:39,649 [RESPONDER] MSG3 78B verified (C_R=10)
+edhoc-initiator  | 2026-12-12 10:56:39,650 [P2]   [adaptive_passive    ] run 20: ok ML-KEM-512  hs=    127.5ms e2e=    127.5ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:56:40,719 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (53.4, 0.167)) MSG2 839B in 4.2 ms
+edhoc-initiator  | 2026-12-12 10:56:43,104 [P2] Retransmission, Message ID: 39897.
+edhoc-initiator  | 2026-12-12 10:56:47,855 [P2] Retransmission, Message ID: 39897.
+edhoc-initiator  | 2026-12-12 10:56:57,352 [P2] Retransmission, Message ID: 39897.
+edhoc-responder  | 2026-12-12 10:56:57,410 [RESPONDER] MSG3 78B verified (C_R=-13)
+edhoc-initiator  | 2026-12-12 10:56:57,411 [P2]   [adaptive_passive    ] run 28: ok ML-KEM-512  hs=  16754.4ms e2e=  16754.4ms retx=3 probe_loss=/
+edhoc-initiator  | 2026-12-12 10:57:01,094 [P2] Retransmission, Message ID: 39898.
+edhoc-responder  | 2026-12-12 10:57:01,152 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (53.4, 0.25)) MSG2 839B in 3.1 ms
+edhoc-initiator  | 2026-12-12 10:57:03,940 [P2] Retransmission, Message ID: 39899.
+edhoc-responder  | 2026-12-12 10:57:03,999 [RESPONDER] MSG3 78B verified (C_R=-6)
+edhoc-initiator  | 2026-12-12 10:57:04,001 [P2]   [adaptive_passive    ] run 24: ok ML-KEM-512  hs=   5583.6ms e2e=   5583.6ms retx=2 probe_loss=/
+edhoc-responder  | 2026-12-12 10:57:05,066 [RESPONDER] MSG1 818B -> ML-KEM-512 (target ML-KEM-512, hint (53.4, 0.292)) MSG2 839B in 4.3 ms
+edhoc-responder  | 2026-12-12 10:57:05,128 [RESPONDER] MSG3 78B verified (C_R=1)
+edhoc-initiator  | 2026-12-12 10:57:05,129 [P2]   [adaptive_passive    ] run 15: ok ML-KEM-512  hs=    126.4ms e2e=    126.4ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:57:06,201 [RESPONDER] MSG1 818B -> ML-KEM-512 (target ML-KEM-512, hint (53.5, 0.292)) MSG2 839B in 5.7 ms
+edhoc-responder  | 2026-12-12 10:57:06,258 [RESPONDER] MSG3 78B verified (C_R=18)
+edhoc-initiator  | 2026-12-12 10:57:06,258 [P2]   [adaptive_passive    ] run  3: ok ML-KEM-512  hs=    124.2ms e2e=    124.2ms retx=0 probe_loss=/
+edhoc-initiator  | 2026-12-12 10:57:09,636 [P2] Retransmission, Message ID: 39904.
+edhoc-responder  | 2026-12-12 10:57:09,690 [RESPONDER] MSG1 818B -> ML-KEM-512 (target ML-KEM-512, hint (53.1, 0.292)) MSG2 839B in 3.8 ms
+edhoc-initiator  | 2026-12-12 10:57:12,126 [P2] Retransmission, Message ID: 39905.
+edhoc-initiator  | 2026-12-12 10:57:16,980 [P2] Retransmission, Message ID: 39905.
+edhoc-responder  | 2026-12-12 10:57:17,040 [RESPONDER] MSG3 78B verified (C_R=15)
+edhoc-initiator  | 2026-12-12 10:57:17,041 [P2]   [adaptive_passive    ] run 14: ok ML-KEM-512  hs=   9779.5ms e2e=   9779.5ms retx=3 probe_loss=/
+edhoc-responder  | 2026-12-12 10:57:18,111 [RESPONDER] MSG1 818B -> ML-KEM-512 (target ML-KEM-512, hint (53.1, 0.333)) MSG2 839B in 3.7 ms
+edhoc-initiator  | 2026-12-12 10:57:20,891 [P2] Retransmission, Message ID: 39907.
+edhoc-initiator  | 2026-12-12 10:57:26,432 [P2] Retransmission, Message ID: 39907.
+edhoc-responder  | 2026-12-12 10:57:26,489 [RESPONDER] MSG3 78B verified (C_R=11)
+edhoc-initiator  | 2026-12-12 10:57:26,490 [P2]   [adaptive_passive    ] run  1: ok ML-KEM-512  hs=   8442.6ms e2e=   8442.6ms retx=2 probe_loss=/
+edhoc-initiator  | 2026-12-12 10:57:29,692 [P2] Retransmission, Message ID: 39908.
+edhoc-responder  | 2026-12-12 10:57:29,753 [RESPONDER] MSG1 818B -> ML-KEM-512 (target ML-KEM-512, hint (53.1, 0.417)) MSG2 839B in 4.0 ms
+edhoc-responder  | 2026-12-12 10:57:29,820 [RESPONDER] MSG3 78B verified (C_R=-15)
+edhoc-initiator  | 2026-12-12 10:57:29,821 [P2]   [adaptive_passive    ] run  4: ok ML-KEM-512  hs=   2326.3ms e2e=   2326.3ms retx=1 probe_loss=/
+edhoc-responder  | 2026-12-12 10:57:30,892 [RESPONDER] MSG1 818B -> ML-KEM-512 (target ML-KEM-512, hint (53.1, 0.417)) MSG2 839B in 4.5 ms
+edhoc-responder  | 2026-12-12 10:57:30,955 [RESPONDER] MSG3 78B verified (C_R=-2)
+edhoc-initiator  | 2026-12-12 10:57:30,956 [P2]   [adaptive_passive    ] run 18: ok ML-KEM-512  hs=    128.8ms e2e=    128.8ms retx=0 probe_loss=/
+edhoc-initiator  | 2026-12-12 10:57:32,976 [P2] ======================================================================
+edhoc-initiator  | 2026-12-12 10:57:32,976 [P2] block 3/5 latency=50ms loss=0%  [netem delay 50ms 5ms seed 20261303003]
+edhoc-responder  | 2026-12-12 10:57:36,046 [RESPONDER] MSG1 818B -> ML-KEM-512 (target ML-KEM-512, hint (53.5, 0.333)) MSG2 839B in 4.2 ms
+edhoc-responder  | 2026-12-12 10:57:36,105 [RESPONDER] MSG3 78B verified (C_R=1)
+edhoc-initiator  | 2026-12-12 10:57:36,106 [P2]   [adaptive_passive    ] run 25: ok ML-KEM-512  hs=    124.5ms e2e=    124.5ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:57:37,171 [RESPONDER] MSG1 818B -> ML-KEM-512 (target ML-KEM-512, hint (53.1, 0.333)) MSG2 839B in 4.3 ms
+edhoc-responder  | 2026-12-12 10:57:37,235 [RESPONDER] MSG3 78B verified (C_R=-13)
+edhoc-initiator  | 2026-12-12 10:57:37,236 [P2]   [adaptive_passive    ] run  7: ok ML-KEM-512  hs=    125.8ms e2e=    125.8ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:57:38,308 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (53.1, 0.25)) MSG2 839B in 4.8 ms
+edhoc-responder  | 2026-12-12 10:57:38,375 [RESPONDER] MSG3 78B verified (C_R=-17)
+edhoc-initiator  | 2026-12-12 10:57:38,375 [P2]   [adaptive_passive    ] run 10: ok ML-KEM-512  hs=    132.1ms e2e=    132.1ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:57:39,446 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (53.1, 0.25)) MSG2 839B in 4.4 ms
+edhoc-responder  | 2026-12-12 10:57:39,506 [RESPONDER] MSG3 78B verified (C_R=-6)
+edhoc-initiator  | 2026-12-12 10:57:39,506 [P2]   [adaptive_passive    ] run  8: ok ML-KEM-512  hs=    124.2ms e2e=    124.2ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:57:40,576 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (52.9, 0.25)) MSG2 839B in 4.5 ms
+edhoc-responder  | 2026-12-12 10:57:40,636 [RESPONDER] MSG3 78B verified (C_R=-13)
+edhoc-initiator  | 2026-12-12 10:57:40,637 [P2]   [adaptive_passive    ] run 24: ok ML-KEM-512  hs=    123.5ms e2e=    123.5ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:57:41,709 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (52.9, 0.25)) MSG2 839B in 4.9 ms
+edhoc-responder  | 2026-12-12 10:57:41,777 [RESPONDER] MSG3 78B verified (C_R=23)
+edhoc-initiator  | 2026-12-12 10:57:41,778 [P2]   [adaptive_passive    ] run  5: ok ML-KEM-512  hs=    134.1ms e2e=    134.1ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:57:42,844 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (53.1, 0.167)) MSG2 839B in 3.6 ms
+edhoc-responder  | 2026-12-12 10:57:42,903 [RESPONDER] MSG3 78B verified (C_R=-5)
+edhoc-initiator  | 2026-12-12 10:57:42,904 [P2]   [adaptive_passive    ] run 28: ok ML-KEM-512  hs=    119.6ms e2e=    119.6ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:57:43,974 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (53.1, 0.125)) MSG2 839B in 3.9 ms
+edhoc-responder  | 2026-12-12 10:57:44,036 [RESPONDER] MSG3 78B verified (C_R=11)
+edhoc-initiator  | 2026-12-12 10:57:44,037 [P2]   [adaptive_passive    ] run 13: ok ML-KEM-512  hs=    126.1ms e2e=    126.1ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:57:45,101 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:57:45,159 [RESPONDER] MSG1 1201B -> ML-KEM-768 (target ML-KEM-768, hint (53.0, 0.083)) MSG2 1159B in 6.5 ms
+edhoc-responder  | 2026-12-12 10:57:45,287 [RESPONDER] MSG3 78B verified (C_R=14)
+edhoc-initiator  | 2026-12-12 10:57:45,288 [P2]   [adaptive_passive    ] run 16: ok ML-KEM-768  hs=    248.5ms e2e=    248.5ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:57:46,357 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:57:46,420 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.0, 0.0)) MSG2 1159B in 6.3 ms
+edhoc-responder  | 2026-12-12 10:57:46,544 [RESPONDER] MSG3 78B verified (C_R=14)
+edhoc-initiator  | 2026-12-12 10:57:46,545 [P2]   [adaptive_passive    ] run  1: ok ML-KEM-768  hs=    250.8ms e2e=    250.8ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:57:47,610 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:57:47,672 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.1, 0.0)) MSG2 1159B in 5.9 ms
+edhoc-responder  | 2026-12-12 10:57:47,795 [RESPONDER] MSG3 78B verified (C_R=6)
+edhoc-initiator  | 2026-12-12 10:57:47,795 [P2]   [adaptive_passive    ] run 27: ok ML-KEM-768  hs=    243.4ms e2e=    243.4ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:57:48,862 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:57:48,918 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.1, 0.0)) MSG2 1159B in 5.7 ms
+edhoc-responder  | 2026-12-12 10:57:49,045 [RESPONDER] MSG3 78B verified (C_R=12)
+edhoc-initiator  | 2026-12-12 10:57:49,046 [P2]   [adaptive_passive    ] run 21: ok ML-KEM-768  hs=    245.2ms e2e=    245.2ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:57:50,113 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:57:50,180 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.2, 0.0)) MSG2 1159B in 5.6 ms
+edhoc-responder  | 2026-12-12 10:57:50,303 [RESPONDER] MSG3 78B verified (C_R=9)
+edhoc-initiator  | 2026-12-12 10:57:50,304 [P2]   [adaptive_passive    ] run 22: ok ML-KEM-768  hs=    254.7ms e2e=    254.7ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:57:51,369 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:57:51,429 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.2, 0.0)) MSG2 1159B in 6.2 ms
+edhoc-responder  | 2026-12-12 10:57:51,553 [RESPONDER] MSG3 78B verified (C_R=23)
+edhoc-initiator  | 2026-12-12 10:57:51,554 [P2]   [adaptive_passive    ] run 14: ok ML-KEM-768  hs=    248.3ms e2e=    248.3ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:57:52,611 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:57:52,670 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.4, 0.0)) MSG2 1159B in 5.6 ms
+edhoc-responder  | 2026-12-12 10:57:52,795 [RESPONDER] MSG3 78B verified (C_R=1)
+edhoc-initiator  | 2026-12-12 10:57:52,796 [P2]   [adaptive_passive    ] run 23: ok ML-KEM-768  hs=    238.6ms e2e=    238.6ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:57:53,862 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:57:53,922 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.4, 0.0)) MSG2 1159B in 5.4 ms
+edhoc-responder  | 2026-12-12 10:57:54,042 [RESPONDER] MSG3 78B verified (C_R=3)
+edhoc-initiator  | 2026-12-12 10:57:54,043 [P2]   [adaptive_passive    ] run 19: ok ML-KEM-768  hs=    242.2ms e2e=    242.2ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:57:55,112 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:57:55,170 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.1, 0.0)) MSG2 1159B in 5.5 ms
+edhoc-responder  | 2026-12-12 10:57:55,284 [RESPONDER] MSG3 78B verified (C_R=5)
+edhoc-initiator  | 2026-12-12 10:57:55,286 [P2]   [adaptive_passive    ] run  3: ok ML-KEM-768  hs=    236.6ms e2e=    236.6ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:57:56,352 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:57:56,407 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.1, 0.0)) MSG2 1159B in 5.3 ms
+edhoc-responder  | 2026-12-12 10:57:56,530 [RESPONDER] MSG3 78B verified (C_R=-16)
+edhoc-initiator  | 2026-12-12 10:57:56,532 [P2]   [adaptive_passive    ] run 20: ok ML-KEM-768  hs=    241.0ms e2e=    241.0ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:57:57,603 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:57:57,662 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.1, 0.0)) MSG2 1159B in 5.9 ms
+edhoc-responder  | 2026-12-12 10:57:57,788 [RESPONDER] MSG3 78B verified (C_R=-23)
+edhoc-initiator  | 2026-12-12 10:57:57,789 [P2]   [adaptive_passive    ] run 26: ok ML-KEM-768  hs=    250.0ms e2e=    250.0ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:57:58,858 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:57:58,919 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.1, 0.0)) MSG2 1159B in 7.4 ms
+edhoc-responder  | 2026-12-12 10:57:59,034 [RESPONDER] MSG3 78B verified (C_R=1)
+edhoc-initiator  | 2026-12-12 10:57:59,035 [P2]   [adaptive_passive    ] run 15: ok ML-KEM-768  hs=    239.5ms e2e=    239.5ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:58:00,094 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:58:00,155 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.1, 0.0)) MSG2 1159B in 5.8 ms
+edhoc-responder  | 2026-12-12 10:58:00,285 [RESPONDER] MSG3 78B verified (C_R=-2)
+edhoc-initiator  | 2026-12-12 10:58:00,286 [P2]   [adaptive_passive    ] run 11: ok ML-KEM-768  hs=    247.9ms e2e=    247.9ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:58:01,345 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:58:01,403 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.4, 0.0)) MSG2 1159B in 6.0 ms
+edhoc-responder  | 2026-12-12 10:58:01,526 [RESPONDER] MSG3 78B verified (C_R=19)
+edhoc-initiator  | 2026-12-12 10:58:01,527 [P2]   [adaptive_passive    ] run  9: ok ML-KEM-768  hs=    238.6ms e2e=    238.6ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:58:02,594 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:58:02,655 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.1, 0.0)) MSG2 1159B in 6.2 ms
+edhoc-responder  | 2026-12-12 10:58:02,767 [RESPONDER] MSG3 78B verified (C_R=19)
+edhoc-initiator  | 2026-12-12 10:58:02,768 [P2]   [adaptive_passive    ] run  2: ok ML-KEM-768  hs=    234.1ms e2e=    234.1ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:58:03,838 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:58:03,903 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.1, 0.0)) MSG2 1159B in 6.4 ms
+edhoc-responder  | 2026-12-12 10:58:04,018 [RESPONDER] MSG3 78B verified (C_R=5)
+edhoc-initiator  | 2026-12-12 10:58:04,019 [P2]   [adaptive_passive    ] run 12: ok ML-KEM-768  hs=    244.0ms e2e=    244.0ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:58:05,087 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:58:05,154 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.2, 0.0)) MSG2 1159B in 5.4 ms
+edhoc-responder  | 2026-12-12 10:58:05,269 [RESPONDER] MSG3 78B verified (C_R=13)
+edhoc-initiator  | 2026-12-12 10:58:05,269 [P2]   [adaptive_passive    ] run 29: ok ML-KEM-768  hs=    243.4ms e2e=    243.4ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:58:06,344 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:58:06,404 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.1, 0.0)) MSG2 1159B in 6.5 ms
+edhoc-responder  | 2026-12-12 10:58:06,527 [RESPONDER] MSG3 78B verified (C_R=9)
+edhoc-initiator  | 2026-12-12 10:58:06,528 [P2]   [adaptive_passive    ] run 18: ok ML-KEM-768  hs=    251.5ms e2e=    251.5ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:58:07,588 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:58:07,650 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.1, 0.0)) MSG2 1159B in 6.2 ms
+edhoc-responder  | 2026-12-12 10:58:07,769 [RESPONDER] MSG3 78B verified (C_R=6)
+edhoc-initiator  | 2026-12-12 10:58:07,770 [P2]   [adaptive_passive    ] run  4: ok ML-KEM-768  hs=    239.8ms e2e=    239.8ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:58:08,837 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:58:08,904 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.0, 0.0)) MSG2 1159B in 6.2 ms
+edhoc-responder  | 2026-12-12 10:58:09,014 [RESPONDER] MSG3 78B verified (C_R=-1)
+edhoc-initiator  | 2026-12-12 10:58:09,015 [P2]   [adaptive_passive    ] run 30: ok ML-KEM-768  hs=    237.9ms e2e=    237.9ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:58:10,088 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:58:10,146 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (52.7, 0.0)) MSG2 1159B in 6.1 ms
+edhoc-responder  | 2026-12-12 10:58:10,265 [RESPONDER] MSG3 78B verified (C_R=3)
+edhoc-initiator  | 2026-12-12 10:58:10,266 [P2]   [adaptive_passive    ] run 17: ok ML-KEM-768  hs=    243.6ms e2e=    243.6ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:58:11,333 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:58:11,395 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (52.7, 0.0)) MSG2 1159B in 5.5 ms
+edhoc-responder  | 2026-12-12 10:58:11,513 [RESPONDER] MSG3 78B verified (C_R=0)
+edhoc-initiator  | 2026-12-12 10:58:11,514 [P2]   [adaptive_passive    ] run  6: ok ML-KEM-768  hs=    241.3ms e2e=    241.3ms retx=0 probe_loss=/
+edhoc-initiator  | 2026-12-12 10:58:13,531 [P2] ======================================================================
+edhoc-initiator  | 2026-12-12 10:58:13,531 [P2] block 4/5 latency=50ms loss=30%  [netem delay 50ms 5ms loss gemodel 32.1429% 75.0000% seed 20261303004]
+edhoc-responder  | 2026-12-12 10:58:16,606 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:58:16,664 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (52.6, 0.0)) MSG2 1159B in 5.4 ms
+edhoc-responder  | 2026-12-12 10:58:16,779 [RESPONDER] MSG3 78B verified (C_R=11)
+edhoc-initiator  | 2026-12-12 10:58:16,780 [P2]   [adaptive_passive    ] run 23: ok ML-KEM-768  hs=    241.9ms e2e=    241.9ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:58:17,842 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:58:17,900 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (52.7, 0.0)) MSG2 1159B in 6.3 ms
+edhoc-responder  | 2026-12-12 10:58:18,020 [RESPONDER] MSG3 78B verified (C_R=13)
+edhoc-initiator  | 2026-12-12 10:58:18,021 [P2]   [adaptive_passive    ] run 14: ok ML-KEM-768  hs=    237.0ms e2e=    237.0ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:58:19,091 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-initiator  | 2026-12-12 10:58:22,003 [P2] Retransmission, Message ID: 40025.
+edhoc-responder  | 2026-12-12 10:58:22,069 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (52.6, 0.0)) MSG2 1159B in 5.9 ms
+edhoc-responder  | 2026-12-12 10:58:22,191 [RESPONDER] MSG3 78B verified (C_R=-8)
+edhoc-initiator  | 2026-12-12 10:58:22,192 [P2]   [adaptive_passive    ] run 13: ok ML-KEM-768  hs=   3165.8ms e2e=   3165.8ms retx=1 probe_loss=/
+edhoc-responder  | 2026-12-12 10:58:23,263 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:58:23,327 [RESPONDER] MSG1 1201B -> ML-KEM-768 (target ML-KEM-768, hint (52.6, 0.042)) MSG2 1159B in 5.4 ms
+edhoc-responder  | 2026-12-12 10:58:23,444 [RESPONDER] MSG3 78B verified (C_R=21)
+edhoc-initiator  | 2026-12-12 10:58:23,445 [P2]   [adaptive_passive    ] run  1: ok ML-KEM-768  hs=    245.8ms e2e=    245.8ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:58:24,515 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:58:24,574 [RESPONDER] MSG1 1201B -> ML-KEM-768 (target ML-KEM-768, hint (52.7, 0.042)) MSG2 1159B in 5.7 ms
+edhoc-responder  | 2026-12-12 10:58:24,702 [RESPONDER] MSG3 78B verified (C_R=-17)
+edhoc-initiator  | 2026-12-12 10:58:24,703 [P2]   [adaptive_passive    ] run  4: ok ML-KEM-768  hs=    251.6ms e2e=    251.6ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:58:25,769 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:58:25,831 [RESPONDER] MSG1 1201B -> ML-KEM-768 (target ML-KEM-768, hint (53.0, 0.042)) MSG2 1159B in 6.0 ms
+edhoc-responder  | 2026-12-12 10:58:25,952 [RESPONDER] MSG3 78B verified (C_R=-8)
+edhoc-initiator  | 2026-12-12 10:58:25,953 [P2]   [adaptive_passive    ] run 21: ok ML-KEM-768  hs=    243.6ms e2e=    243.6ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:58:27,019 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:58:27,084 [RESPONDER] MSG1 1201B -> ML-KEM-768 (target ML-KEM-768, hint (53.0, 0.042)) MSG2 1159B in 6.1 ms
+edhoc-responder  | 2026-12-12 10:58:27,205 [RESPONDER] MSG3 78B verified (C_R=-3)
+edhoc-initiator  | 2026-12-12 10:58:27,206 [P2]   [adaptive_passive    ] run 27: ok ML-KEM-768  hs=    245.9ms e2e=    245.9ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:58:28,277 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:58:28,338 [RESPONDER] MSG1 1201B -> ML-KEM-768 (target ML-KEM-768, hint (53.2, 0.042)) MSG2 1159B in 6.4 ms
+edhoc-responder  | 2026-12-12 10:58:28,464 [RESPONDER] MSG3 78B verified (C_R=21)
+edhoc-initiator  | 2026-12-12 10:58:28,466 [P2]   [adaptive_passive    ] run 30: ok ML-KEM-768  hs=    253.2ms e2e=    253.2ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:58:29,534 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:58:29,596 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.2, 0.0)) MSG2 1159B in 5.2 ms
+edhoc-initiator  | 2026-12-12 10:58:32,544 [P2] Retransmission, Message ID: 40050.
+edhoc-initiator  | 2026-12-12 10:58:35,098 [P2] Retransmission, Message ID: 40051.
+edhoc-responder  | 2026-12-12 10:58:35,152 [RESPONDER] MSG3 78B verified (C_R=-7)
+edhoc-initiator  | 2026-12-12 10:58:35,152 [P2]   [adaptive_passive    ] run 26: ok ML-KEM-768  hs=   5679.9ms e2e=   5679.9ms retx=2 probe_loss=/
+edhoc-initiator  | 2026-12-12 10:58:38,286 [P2] Retransmission, Message ID: 40052.
+edhoc-initiator  | 2026-12-12 10:58:42,527 [P2] Retransmission, Message ID: 40052.
+edhoc-responder  | 2026-12-12 10:58:42,578 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-initiator  | 2026-12-12 10:58:45,558 [P2] Retransmission, Message ID: 40053.
+edhoc-responder  | 2026-12-12 10:58:45,615 [RESPONDER] MSG1 1201B -> ML-KEM-768 (target ML-KEM-768, hint (53.2, 0.083)) MSG2 1159B in 5.8 ms
+edhoc-responder  | 2026-12-12 10:58:45,732 [RESPONDER] MSG3 78B verified (C_R=-19)
+edhoc-initiator  | 2026-12-12 10:58:45,733 [P2]   [adaptive_passive    ] run  6: ok ML-KEM-768  hs=   9573.1ms e2e=   9573.1ms retx=3 probe_loss=/
+edhoc-responder  | 2026-12-12 10:58:46,794 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-initiator  | 2026-12-12 10:58:49,419 [P2] Retransmission, Message ID: 40057.
+edhoc-responder  | 2026-12-12 10:58:49,480 [RESPONDER] MSG1 1201B -> ML-KEM-768 (target ML-KEM-768, hint (53.2, 0.208)) MSG2 1159B in 6.7 ms
+edhoc-initiator  | 2026-12-12 10:58:51,665 [P2] Retransmission, Message ID: 40058.
+edhoc-responder  | 2026-12-12 10:58:51,782 [RESPONDER] MSG3 78B verified (C_R=23)
+edhoc-initiator  | 2026-12-12 10:58:51,784 [P2]   [adaptive_passive    ] run 18: ok ML-KEM-768  hs=   5047.4ms e2e=   5047.4ms retx=2 probe_loss=/
+edhoc-responder  | 2026-12-12 10:58:52,854 [RESPONDER] MSG1 818B -> ML-KEM-512 (target ML-KEM-512, hint (53.2, 0.292)) MSG2 839B in 3.9 ms
+edhoc-responder  | 2026-12-12 10:58:52,918 [RESPONDER] MSG3 78B verified (C_R=21)
+edhoc-initiator  | 2026-12-12 10:58:52,920 [P2]   [adaptive_passive    ] run 29: ok ML-KEM-512  hs=    129.0ms e2e=    129.0ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:58:53,990 [RESPONDER] MSG1 818B -> ML-KEM-512 (target ML-KEM-512, hint (53.2, 0.292)) MSG2 839B in 4.6 ms
+edhoc-responder  | 2026-12-12 10:58:54,059 [RESPONDER] MSG3 78B verified (C_R=-22)
+edhoc-initiator  | 2026-12-12 10:58:54,060 [P2]   [adaptive_passive    ] run 10: ok ML-KEM-512  hs=    133.2ms e2e=    133.2ms retx=0 probe_loss=/
+edhoc-initiator  | 2026-12-12 10:58:57,303 [P2] Retransmission, Message ID: 40064.
+edhoc-responder  | 2026-12-12 10:58:57,364 [RESPONDER] MSG1 818B -> ML-KEM-512 (target ML-KEM-512, hint (53.2, 0.292)) MSG2 839B in 4.6 ms
+edhoc-responder  | 2026-12-12 10:58:57,421 [RESPONDER] MSG3 78B verified (C_R=11)
+edhoc-initiator  | 2026-12-12 10:58:57,422 [P2]   [adaptive_passive    ] run 16: ok ML-KEM-512  hs=   2359.6ms e2e=   2359.6ms retx=1 probe_loss=/
+edhoc-responder  | 2026-12-12 10:58:58,487 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (53.2, 0.25)) MSG2 839B in 3.5 ms
+edhoc-responder  | 2026-12-12 10:58:58,553 [RESPONDER] MSG3 78B verified (C_R=15)
+edhoc-initiator  | 2026-12-12 10:58:58,555 [P2]   [adaptive_passive    ] run  9: ok ML-KEM-512  hs=    128.1ms e2e=    128.1ms retx=0 probe_loss=/
+edhoc-initiator  | 2026-12-12 10:59:02,147 [P2] Retransmission, Message ID: 40068.
+edhoc-responder  | 2026-12-12 10:59:02,206 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (53.5, 0.25)) MSG2 839B in 4.8 ms
+edhoc-responder  | 2026-12-12 10:59:02,269 [RESPONDER] MSG3 78B verified (C_R=23)
+edhoc-initiator  | 2026-12-12 10:59:02,270 [P2]   [adaptive_passive    ] run  2: ok ML-KEM-512  hs=   2708.4ms e2e=   2708.4ms retx=1 probe_loss=/
+edhoc-responder  | 2026-12-12 10:59:03,340 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (53.5, 0.25)) MSG2 839B in 4.5 ms
+edhoc-responder  | 2026-12-12 10:59:03,397 [RESPONDER] MSG3 78B verified (C_R=20)
+edhoc-initiator  | 2026-12-12 10:59:03,398 [P2]   [adaptive_passive    ] run 15: ok ML-KEM-512  hs=    122.8ms e2e=    122.8ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:59:04,471 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (53.5, 0.167)) MSG2 839B in 3.9 ms
+edhoc-responder  | 2026-12-12 10:59:04,534 [RESPONDER] MSG3 78B verified (C_R=16)
+edhoc-initiator  | 2026-12-12 10:59:04,535 [P2]   [adaptive_passive    ] run  5: ok ML-KEM-512  hs=    129.9ms e2e=    129.9ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:59:05,603 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (53.5, 0.167)) MSG2 839B in 4.5 ms
+edhoc-responder  | 2026-12-12 10:59:05,662 [RESPONDER] MSG3 78B verified (C_R=-11)
+edhoc-initiator  | 2026-12-12 10:59:05,663 [P2]   [adaptive_passive    ] run  3: ok ML-KEM-512  hs=    125.1ms e2e=    125.1ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:59:06,736 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (53.5, 0.167)) MSG2 839B in 4.9 ms
+edhoc-responder  | 2026-12-12 10:59:06,796 [RESPONDER] MSG3 78B verified (C_R=19)
+edhoc-initiator  | 2026-12-12 10:59:06,797 [P2]   [adaptive_passive    ] run 12: ok ML-KEM-512  hs=    127.2ms e2e=    127.2ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:59:07,865 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-initiator  | 2026-12-12 10:59:09,918 [P2] Retransmission, Message ID: 40079.
+edhoc-responder  | 2026-12-12 10:59:09,984 [RESPONDER] MSG1 1201B -> ML-KEM-768 (target ML-KEM-768, hint (53.7, 0.083)) MSG2 1159B in 6.1 ms
+edhoc-initiator  | 2026-12-12 10:59:12,500 [P2] Retransmission, Message ID: 40080.
+edhoc-responder  | 2026-12-12 10:59:12,622 [RESPONDER] MSG3 78B verified (C_R=-9)
+edhoc-initiator  | 2026-12-12 10:59:12,623 [P2]   [adaptive_passive    ] run 22: ok ML-KEM-768  hs=   4822.1ms e2e=   4822.1ms retx=2 probe_loss=/
+edhoc-responder  | 2026-12-12 10:59:13,690 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:59:13,755 [RESPONDER] MSG1 1201B -> ML-KEM-768 (target ML-KEM-768, hint (53.7, 0.167)) MSG2 1159B in 5.6 ms
+edhoc-initiator  | 2026-12-12 10:59:16,005 [P2] Retransmission, Message ID: 40085.
+edhoc-responder  | 2026-12-12 10:59:16,063 [RESPONDER] MSG3 78B verified (C_R=16)
+edhoc-initiator  | 2026-12-12 10:59:16,064 [P2]   [adaptive_passive    ] run 20: ok ML-KEM-768  hs=   2434.8ms e2e=   2434.8ms retx=1 probe_loss=/
+edhoc-initiator  | 2026-12-12 10:59:19,898 [P2] Retransmission, Message ID: 40086.
+edhoc-responder  | 2026-12-12 10:59:19,955 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (53.7, 0.167)) MSG2 839B in 4.8 ms
+edhoc-responder  | 2026-12-12 10:59:20,020 [RESPONDER] MSG3 78B verified (C_R=12)
+edhoc-initiator  | 2026-12-12 10:59:20,021 [P2]   [adaptive_passive    ] run 25: ok ML-KEM-512  hs=   2952.4ms e2e=   2952.4ms retx=1 probe_loss=/
+edhoc-initiator  | 2026-12-12 10:59:23,104 [P2] Retransmission, Message ID: 40088.
+edhoc-responder  | 2026-12-12 10:59:23,165 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (53.7, 0.167)) MSG2 839B in 4.5 ms
+edhoc-responder  | 2026-12-12 10:59:23,228 [RESPONDER] MSG3 78B verified (C_R=5)
+edhoc-initiator  | 2026-12-12 10:59:23,229 [P2]   [adaptive_passive    ] run 17: ok ML-KEM-512  hs=   2205.2ms e2e=   2205.2ms retx=1 probe_loss=/
+edhoc-initiator  | 2026-12-12 10:59:26,563 [P2] Retransmission, Message ID: 40090.
+edhoc-initiator  | 2026-12-12 10:59:31,207 [P2] Retransmission, Message ID: 40090.
+edhoc-responder  | 2026-12-12 10:59:31,272 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (53.7, 0.208)) MSG2 839B in 4.0 ms
+edhoc-responder  | 2026-12-12 10:59:31,335 [RESPONDER] MSG3 78B verified (C_R=-5)
+edhoc-initiator  | 2026-12-12 10:59:31,336 [P2]   [adaptive_passive    ] run 28: ok ML-KEM-512  hs=   7099.5ms e2e=   7099.5ms retx=2 probe_loss=/
+edhoc-responder  | 2026-12-12 10:59:32,402 [RESPONDER] MSG1 818B -> ML-KEM-512 (target ML-KEM-512, hint (53.7, 0.292)) MSG2 839B in 4.2 ms
+edhoc-responder  | 2026-12-12 10:59:32,461 [RESPONDER] MSG3 78B verified (C_R=-18)
+edhoc-initiator  | 2026-12-12 10:59:32,462 [P2]   [adaptive_passive    ] run 11: ok ML-KEM-512  hs=    123.6ms e2e=    123.6ms retx=0 probe_loss=/
+edhoc-initiator  | 2026-12-12 10:59:36,344 [P2] Retransmission, Message ID: 40094.
+edhoc-initiator  | 2026-12-12 10:59:42,086 [P2] Retransmission, Message ID: 40094.
+edhoc-responder  | 2026-12-12 10:59:42,147 [RESPONDER] MSG1 818B -> ML-KEM-512 (target ML-KEM-512, hint (53.7, 0.292)) MSG2 839B in 5.8 ms
+edhoc-responder  | 2026-12-12 10:59:42,212 [RESPONDER] MSG3 78B verified (C_R=7)
+edhoc-initiator  | 2026-12-12 10:59:42,213 [P2]   [adaptive_passive    ] run 24: ok ML-KEM-512  hs=   8744.3ms e2e=   8744.3ms retx=2 probe_loss=/
+edhoc-responder  | 2026-12-12 10:59:43,289 [RESPONDER] MSG1 818B -> ML-KEM-512 (target ML-KEM-512, hint (53.7, 0.292)) MSG2 839B in 4.8 ms
+edhoc-responder  | 2026-12-12 10:59:43,347 [RESPONDER] MSG3 78B verified (C_R=-12)
+edhoc-initiator  | 2026-12-12 10:59:43,347 [P2]   [adaptive_passive    ] run  8: ok ML-KEM-512  hs=    127.1ms e2e=    127.1ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:59:44,415 [RESPONDER] MSG1 818B -> ML-KEM-512 (target ML-KEM-512, hint (53.7, 0.292)) MSG2 839B in 4.6 ms
+edhoc-responder  | 2026-12-12 10:59:44,478 [RESPONDER] MSG3 78B verified (C_R=-2)
+edhoc-initiator  | 2026-12-12 10:59:44,478 [P2]   [adaptive_passive    ] run  7: ok ML-KEM-512  hs=    127.1ms e2e=    127.1ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:59:45,554 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (53.7, 0.25)) MSG2 839B in 4.0 ms
+edhoc-responder  | 2026-12-12 10:59:45,614 [RESPONDER] MSG3 78B verified (C_R=13)
+edhoc-initiator  | 2026-12-12 10:59:45,615 [P2]   [adaptive_passive    ] run 19: ok ML-KEM-512  hs=    128.7ms e2e=    128.7ms retx=0 probe_loss=/
+edhoc-initiator  | 2026-12-12 10:59:47,636 [P2] ======================================================================
+edhoc-initiator  | 2026-12-12 10:59:47,636 [P2] block 5/5 latency=50ms loss=5%  [netem delay 50ms 5ms loss gemodel 3.9474% 75.0000% seed 20261303005]
+edhoc-responder  | 2026-12-12 10:59:50,716 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (53.8, 0.25)) MSG2 839B in 4.6 ms
+edhoc-responder  | 2026-12-12 10:59:50,781 [RESPONDER] MSG3 78B verified (C_R=-15)
+edhoc-initiator  | 2026-12-12 10:59:50,782 [P2]   [adaptive_passive    ] run  6: ok ML-KEM-512  hs=    136.9ms e2e=    136.9ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:59:51,859 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (53.9, 0.25)) MSG2 839B in 4.9 ms
+edhoc-responder  | 2026-12-12 10:59:51,926 [RESPONDER] MSG3 78B verified (C_R=-2)
+edhoc-initiator  | 2026-12-12 10:59:51,927 [P2]   [adaptive_passive    ] run 11: ok ML-KEM-512  hs=    137.8ms e2e=    137.8ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:59:52,994 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (53.9, 0.208)) MSG2 839B in 4.4 ms
+edhoc-responder  | 2026-12-12 10:59:53,053 [RESPONDER] MSG3 78B verified (C_R=-23)
+edhoc-initiator  | 2026-12-12 10:59:53,054 [P2]   [adaptive_passive    ] run  8: ok ML-KEM-512  hs=    120.2ms e2e=    120.2ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:59:54,123 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (53.9, 0.167)) MSG2 839B in 4.7 ms
+edhoc-responder  | 2026-12-12 10:59:54,187 [RESPONDER] MSG3 78B verified (C_R=4)
+edhoc-initiator  | 2026-12-12 10:59:54,188 [P2]   [adaptive_passive    ] run 24: ok ML-KEM-512  hs=    130.8ms e2e=    130.8ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:59:55,262 [RESPONDER] MSG1 817B -> ML-KEM-512 (target ML-KEM-512, hint (54.2, 0.167)) MSG2 839B in 4.6 ms
+edhoc-responder  | 2026-12-12 10:59:55,320 [RESPONDER] MSG3 78B verified (C_R=22)
+edhoc-initiator  | 2026-12-12 10:59:55,321 [P2]   [adaptive_passive    ] run 12: ok ML-KEM-512  hs=    126.1ms e2e=    126.1ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:59:56,395 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:59:56,455 [RESPONDER] MSG1 1201B -> ML-KEM-768 (target ML-KEM-768, hint (53.8, 0.083)) MSG2 1159B in 6.2 ms
+edhoc-responder  | 2026-12-12 10:59:56,576 [RESPONDER] MSG3 78B verified (C_R=-17)
+edhoc-initiator  | 2026-12-12 10:59:56,577 [P2]   [adaptive_passive    ] run 23: ok ML-KEM-768  hs=    249.1ms e2e=    249.1ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:59:57,650 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:59:57,712 [RESPONDER] MSG1 1201B -> ML-KEM-768 (target ML-KEM-768, hint (53.8, 0.083)) MSG2 1159B in 6.6 ms
+edhoc-responder  | 2026-12-12 10:59:57,838 [RESPONDER] MSG3 78B verified (C_R=7)
+edhoc-initiator  | 2026-12-12 10:59:57,839 [P2]   [adaptive_passive    ] run 19: ok ML-KEM-768  hs=    255.1ms e2e=    255.1ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 10:59:58,908 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 10:59:58,975 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.8, 0.0)) MSG2 1159B in 6.6 ms
+edhoc-responder  | 2026-12-12 10:59:59,091 [RESPONDER] MSG3 78B verified (C_R=-7)
+edhoc-initiator  | 2026-12-12 10:59:59,092 [P2]   [adaptive_passive    ] run  9: ok ML-KEM-768  hs=    246.0ms e2e=    246.0ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 11:00:00,157 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 11:00:00,219 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.7, 0.0)) MSG2 1159B in 5.8 ms
+edhoc-responder  | 2026-12-12 11:00:00,332 [RESPONDER] MSG3 78B verified (C_R=-2)
+edhoc-initiator  | 2026-12-12 11:00:00,334 [P2]   [adaptive_passive    ] run  7: ok ML-KEM-768  hs=    239.2ms e2e=    239.2ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 11:00:01,402 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 11:00:01,464 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.7, 0.0)) MSG2 1159B in 5.5 ms
+edhoc-responder  | 2026-12-12 11:00:01,582 [RESPONDER] MSG3 78B verified (C_R=-12)
+edhoc-initiator  | 2026-12-12 11:00:01,584 [P2]   [adaptive_passive    ] run 18: ok ML-KEM-768  hs=    245.9ms e2e=    245.9ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 11:00:02,648 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 11:00:02,702 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.7, 0.0)) MSG2 1159B in 5.7 ms
+edhoc-responder  | 2026-12-12 11:00:02,824 [RESPONDER] MSG3 78B verified (C_R=-22)
+edhoc-initiator  | 2026-12-12 11:00:02,825 [P2]   [adaptive_passive    ] run 25: ok ML-KEM-768  hs=    237.9ms e2e=    237.9ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 11:00:03,896 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 11:00:03,950 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.7, 0.0)) MSG2 1159B in 5.2 ms
+edhoc-responder  | 2026-12-12 11:00:04,079 [RESPONDER] MSG3 78B verified (C_R=23)
+edhoc-initiator  | 2026-12-12 11:00:04,081 [P2]   [adaptive_passive    ] run 14: ok ML-KEM-768  hs=    251.8ms e2e=    251.8ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 11:00:05,151 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 11:00:05,213 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (53.8, 0.0)) MSG2 1159B in 8.8 ms
+edhoc-responder  | 2026-12-12 11:00:05,337 [RESPONDER] MSG3 78B verified (C_R=20)
+edhoc-initiator  | 2026-12-12 11:00:05,338 [P2]   [adaptive_passive    ] run 20: ok ML-KEM-768  hs=    250.5ms e2e=    250.5ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 11:00:06,410 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 11:00:06,472 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.1, 0.0)) MSG2 1159B in 5.3 ms
+edhoc-responder  | 2026-12-12 11:00:06,590 [RESPONDER] MSG3 78B verified (C_R=-11)
+edhoc-initiator  | 2026-12-12 11:00:06,591 [P2]   [adaptive_passive    ] run 28: ok ML-KEM-768  hs=    248.3ms e2e=    248.3ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 11:00:07,664 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 11:00:07,722 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.4, 0.0)) MSG2 1159B in 6.2 ms
+edhoc-responder  | 2026-12-12 11:00:07,847 [RESPONDER] MSG3 78B verified (C_R=6)
+edhoc-initiator  | 2026-12-12 11:00:07,848 [P2]   [adaptive_passive    ] run 26: ok ML-KEM-768  hs=    249.8ms e2e=    249.8ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 11:00:08,918 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 11:00:08,976 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.5, 0.0)) MSG2 1159B in 5.6 ms
+edhoc-responder  | 2026-12-12 11:00:09,094 [RESPONDER] MSG3 78B verified (C_R=-23)
+edhoc-initiator  | 2026-12-12 11:00:09,095 [P2]   [adaptive_passive    ] run  3: ok ML-KEM-768  hs=    240.5ms e2e=    240.5ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 11:00:10,162 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 11:00:10,230 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.5, 0.0)) MSG2 1159B in 7.0 ms
+edhoc-responder  | 2026-12-12 11:00:10,353 [RESPONDER] MSG3 78B verified (C_R=-8)
+edhoc-initiator  | 2026-12-12 11:00:10,354 [P2]   [adaptive_passive    ] run 15: ok ML-KEM-768  hs=    252.0ms e2e=    252.0ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 11:00:11,422 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 11:00:11,484 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.5, 0.0)) MSG2 1159B in 5.4 ms
+edhoc-responder  | 2026-12-12 11:00:11,603 [RESPONDER] MSG3 78B verified (C_R=-6)
+edhoc-initiator  | 2026-12-12 11:00:11,604 [P2]   [adaptive_passive    ] run  1: ok ML-KEM-768  hs=    243.6ms e2e=    243.6ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 11:00:12,669 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 11:00:12,730 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.1, 0.0)) MSG2 1159B in 5.6 ms
+edhoc-responder  | 2026-12-12 11:00:12,845 [RESPONDER] MSG3 78B verified (C_R=9)
+edhoc-initiator  | 2026-12-12 11:00:12,846 [P2]   [adaptive_passive    ] run 29: ok ML-KEM-768  hs=    234.3ms e2e=    234.3ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 11:00:13,910 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 11:00:13,978 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.1, 0.0)) MSG2 1159B in 6.7 ms
+edhoc-responder  | 2026-12-12 11:00:14,107 [RESPONDER] MSG3 78B verified (C_R=-20)
+edhoc-initiator  | 2026-12-12 11:00:14,108 [P2]   [adaptive_passive    ] run 21: ok ML-KEM-768  hs=    255.5ms e2e=    255.5ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 11:00:15,177 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 11:00:15,242 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.1, 0.0)) MSG2 1159B in 6.2 ms
+edhoc-responder  | 2026-12-12 11:00:15,361 [RESPONDER] MSG3 78B verified (C_R=20)
+edhoc-initiator  | 2026-12-12 11:00:15,362 [P2]   [adaptive_passive    ] run 27: ok ML-KEM-768  hs=    247.5ms e2e=    247.5ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 11:00:16,425 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 11:00:16,484 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.3, 0.0)) MSG2 1159B in 5.9 ms
+edhoc-responder  | 2026-12-12 11:00:16,599 [RESPONDER] MSG3 78B verified (C_R=-24)
+edhoc-initiator  | 2026-12-12 11:00:16,600 [P2]   [adaptive_passive    ] run 22: ok ML-KEM-768  hs=    232.4ms e2e=    232.4ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 11:00:17,666 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 11:00:17,733 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.0, 0.0)) MSG2 1159B in 5.0 ms
+edhoc-responder  | 2026-12-12 11:00:17,862 [RESPONDER] MSG3 78B verified (C_R=18)
+edhoc-initiator  | 2026-12-12 11:00:17,863 [P2]   [adaptive_passive    ] run  5: ok ML-KEM-768  hs=    258.1ms e2e=    258.1ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 11:00:18,932 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 11:00:18,994 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.0, 0.0)) MSG2 1159B in 6.1 ms
+edhoc-responder  | 2026-12-12 11:00:19,115 [RESPONDER] MSG3 78B verified (C_R=-6)
+edhoc-initiator  | 2026-12-12 11:00:19,116 [P2]   [adaptive_passive    ] run 16: ok ML-KEM-768  hs=    247.2ms e2e=    247.2ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 11:00:20,177 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 11:00:20,242 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.1, 0.0)) MSG2 1159B in 5.5 ms
+edhoc-responder  | 2026-12-12 11:00:20,356 [RESPONDER] MSG3 78B verified (C_R=5)
+edhoc-initiator  | 2026-12-12 11:00:20,357 [P2]   [adaptive_passive    ] run 17: ok ML-KEM-768  hs=    234.3ms e2e=    234.3ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 11:00:21,430 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 11:00:21,494 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.1, 0.0)) MSG2 1159B in 6.0 ms
+edhoc-responder  | 2026-12-12 11:00:21,610 [RESPONDER] MSG3 78B verified (C_R=11)
+edhoc-initiator  | 2026-12-12 11:00:21,611 [P2]   [adaptive_passive    ] run  4: ok ML-KEM-768  hs=    247.3ms e2e=    247.3ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 11:00:22,678 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 11:00:22,741 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.1, 0.0)) MSG2 1159B in 5.7 ms
+edhoc-responder  | 2026-12-12 11:00:22,850 [RESPONDER] MSG3 78B verified (C_R=-11)
+edhoc-initiator  | 2026-12-12 11:00:22,851 [P2]   [adaptive_passive    ] run 10: ok ML-KEM-768  hs=    232.2ms e2e=    232.2ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 11:00:23,918 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 11:00:23,974 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.1, 0.0)) MSG2 1159B in 5.7 ms
+edhoc-responder  | 2026-12-12 11:00:24,090 [RESPONDER] MSG3 78B verified (C_R=19)
+edhoc-initiator  | 2026-12-12 11:00:24,091 [P2]   [adaptive_passive    ] run 13: ok ML-KEM-768  hs=    234.1ms e2e=    234.1ms retx=0 probe_loss=/
+edhoc-responder  | 2026-12-12 11:00:25,153 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-initiator  | 2026-12-12 11:00:27,972 [P2] Retransmission, Message ID: 40205.
+edhoc-initiator  | 2026-12-12 11:00:33,603 [P2] Retransmission, Message ID: 40205.
+edhoc-responder  | 2026-12-12 11:00:33,666 [RESPONDER] MSG1 1200B -> ML-KEM-768 (target ML-KEM-768, hint (54.1, 0.0)) MSG2 1159B in 6.3 ms
+edhoc-responder  | 2026-12-12 11:00:33,785 [RESPONDER] MSG3 78B verified (C_R=7)
+edhoc-initiator  | 2026-12-12 11:00:33,786 [P2]   [adaptive_passive    ] run 30: ok ML-KEM-768  hs=   8693.1ms e2e=   8693.1ms retx=2 probe_loss=/
+edhoc-responder  | 2026-12-12 11:00:34,857 [RESPONDER] Render request raised a renderable error (ContinueException(BlockwiseTuple(block_number=0, more=True, size_exponent=6))), responding accordingly.
+edhoc-responder  | 2026-12-12 11:00:34,918 [RESPONDER] MSG1 1201B -> ML-KEM-768 (target ML-KEM-768, hint (54.1, 0.083)) MSG2 1159B in 6.4 ms
+edhoc-responder  | 2026-12-12 11:00:35,045 [RESPONDER] MSG3 78B verified (C_R=17)
+edhoc-initiator  | 2026-12-12 11:00:35,046 [P2]   [adaptive_passive    ] run  2: ok ML-KEM-768  hs=    253.6ms e2e=    253.6ms retx=0 probe_loss=/
+edhoc-initiator  | 2026-12-12 11:00:37,065 [P2] results -> /app/results/sweep_step_seed20261303.csv
+[Kedhoc-initiator exited with code 0
+ Compose Stopping Aborting on container exit...
+ Container edhoc-initiator Stopping 
+ Container edhoc-initiator Stopped 
+ Container edhoc-responder Stopping 
+ Container edhoc-responder Stopped 
+[Kedhoc-responder exited with code 137

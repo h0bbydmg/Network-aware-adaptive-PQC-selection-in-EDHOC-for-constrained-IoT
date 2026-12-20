@@ -1,0 +1,206 @@
+[
+  {
+    "set": "Confirmatory (new independent runs)",
+    "runs": [
+      "sweep_phase2_seed20261212.csv",
+      "sweep_phase2_seed20261213.csv"
+    ],
+    "per_run": [
+      {
+        "run": "sweep_phase2_seed20261212.csv",
+        "seed": 20261212,
+        "condition_order": "random",
+        "adaptive_passive within B": 74.0,
+        "adaptive_passive n": 600,
+        "static_ML-KEM-512 within B": 79.7,
+        "static_ML-KEM-512 n": 600,
+        "static_ML-KEM-768 within B": 60.7,
+        "static_ML-KEM-768 n": 600,
+        "passive cat-3 ML-KEM share": 49.8,
+        "passive cat-3 and within B": 40.0
+      },
+      {
+        "run": "sweep_phase2_seed20261213.csv",
+        "seed": 20261213,
+        "condition_order": "random",
+        "adaptive_passive within B": 73.2,
+        "adaptive_passive n": 600,
+        "static_ML-KEM-512 within B": 76.3,
+        "static_ML-KEM-512 n": 600,
+        "static_ML-KEM-768 within B": 65.2,
+        "static_ML-KEM-768 n": 600,
+        "passive cat-3 ML-KEM share": 49.7,
+        "passive cat-3 and within B": 39.8
+      }
+    ],
+    "pooled": {
+      "adaptive_passive": {
+        "n": 1200,
+        "within_B": 73.58333333333333,
+        "wilson_naive": [
+          71.01636146372154,
+          75.99979082741045
+        ],
+        "cat3_share": 49.75,
+        "cat3_and_within": 39.916666666666664
+      },
+      "static_ML-KEM-512": {
+        "n": 1200,
+        "within_B": 78.0,
+        "wilson_naive": [
+          75.56886706184005,
+          80.25243035801984
+        ]
+      },
+      "static_ML-KEM-768": {
+        "n": 1200,
+        "within_B": 62.916666666666664,
+        "wilson_naive": [
+          60.1465131453737,
+          65.60438298581165
+        ]
+      }
+    },
+    "comparisons": {
+      "passive_minus_static_512": {
+        "diff_points": -4.416666666666667,
+        "cluster_bootstrap_95ci": [
+          -7.835416666666668,
+          -0.9166666666666663
+        ],
+        "blocks": 40,
+        "runs_per_cell": 2,
+        "run_level_t_95ci": [
+          -20.299166666666675,
+          11.46583333333335
+        ],
+        "runs": 2,
+        "noninferiority_margin_points": 7.5,
+        "noninferior": false
+      },
+      "passive_minus_static_768": {
+        "diff_points": 10.666666666666668,
+        "cluster_bootstrap_95ci": [
+          6.916666666666667,
+          14.41666666666667
+        ],
+        "blocks": 40,
+        "runs_per_cell": 2,
+        "run_level_t_95ci": [
+          -23.21599999999993,
+          44.549333333333266
+        ],
+        "runs": 2
+      }
+    }
+  },
+  {
+    "set": "All runs of the final policy (supplementary)",
+    "runs": [
+      "sweep_phase2_seed20261122.csv",
+      "sweep_phase2_seed20261212.csv",
+      "sweep_phase2_seed20261213.csv"
+    ],
+    "per_run": [
+      {
+        "run": "sweep_phase2_seed20261122.csv",
+        "seed": 20261122,
+        "condition_order": NaN,
+        "adaptive_passive within B": 74.5,
+        "adaptive_passive n": 600,
+        "static_ML-KEM-512 within B": 77.7,
+        "static_ML-KEM-512 n": 600,
+        "static_ML-KEM-768 within B": 63.0,
+        "static_ML-KEM-768 n": 600,
+        "passive cat-3 ML-KEM share": 54.2,
+        "passive cat-3 and within B": 44.0
+      },
+      {
+        "run": "sweep_phase2_seed20261212.csv",
+        "seed": 20261212,
+        "condition_order": "random",
+        "adaptive_passive within B": 74.0,
+        "adaptive_passive n": 600,
+        "static_ML-KEM-512 within B": 79.7,
+        "static_ML-KEM-512 n": 600,
+        "static_ML-KEM-768 within B": 60.7,
+        "static_ML-KEM-768 n": 600,
+        "passive cat-3 ML-KEM share": 49.8,
+        "passive cat-3 and within B": 40.0
+      },
+      {
+        "run": "sweep_phase2_seed20261213.csv",
+        "seed": 20261213,
+        "condition_order": "random",
+        "adaptive_passive within B": 73.2,
+        "adaptive_passive n": 600,
+        "static_ML-KEM-512 within B": 76.3,
+        "static_ML-KEM-512 n": 600,
+        "static_ML-KEM-768 within B": 65.2,
+        "static_ML-KEM-768 n": 600,
+        "passive cat-3 ML-KEM share": 49.7,
+        "passive cat-3 and within B": 39.8
+      }
+    ],
+    "pooled": {
+      "adaptive_passive": {
+        "n": 1800,
+        "within_B": 73.88888888888889,
+        "wilson_naive": [
+          71.81034986311455,
+          75.86567667934906
+        ],
+        "cat3_share": 51.22222222222222,
+        "cat3_and_within": 41.27777777777778
+      },
+      "static_ML-KEM-512": {
+        "n": 1800,
+        "within_B": 77.88888888888889,
+        "wilson_naive": [
+          75.91343650544606,
+          79.74555262087189
+        ]
+      },
+      "static_ML-KEM-768": {
+        "n": 1800,
+        "within_B": 62.94444444444445,
+        "wilson_naive": [
+          60.68795194353569,
+          65.14580197365972
+        ]
+      }
+    },
+    "comparisons": {
+      "passive_minus_static_512": {
+        "diff_points": -4.0,
+        "cluster_bootstrap_95ci": [
+          -7.222222222222223,
+          -0.7777777777777778
+        ],
+        "blocks": 60,
+        "runs_per_cell": 3,
+        "run_level_t_95ci": [
+          -7.585833333333333,
+          -0.41416666666665924
+        ],
+        "runs": 3,
+        "noninferiority_margin_points": 7.5,
+        "noninferior": true
+      },
+      "passive_minus_static_768": {
+        "diff_points": 10.944444444444446,
+        "cluster_bootstrap_95ci": [
+          7.888888888888888,
+          14.11111111111111
+        ],
+        "blocks": 60,
+        "runs_per_cell": 3,
+        "run_level_t_95ci": [
+          4.2125788781184035,
+          17.67631001077049
+        ],
+        "runs": 3
+      }
+    }
+  }
+]
